@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, minimum-scale=1, user-scalable=no">
+	<meta name="format-detection" content="telephone=no">
+	<title>고객 사례 | 엔키아 Nkia</title>
+	<link rel="icon" href="/@resource/images/favicon.ico" sizes="any">
+	<link rel="stylesheet" href="/@resource/css/hiteco.css">
+	<link rel="stylesheet" href="/@resource/css/hiteco_dev.css">
+	<script src="/@resource/js/lib/jquery-3.2.1.min.js"></script>
+	<script src="/@resource/js/hiteco.js"></script>
+	<style>
+	/* ── Cases Page ── */
+	.cases-hero {
+		background: var(--gray-dark);
+		padding: 160px 48px 80px;
+		text-align: center;
+	}
+	.cases-hero-label {
+		display: inline-block;
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 3px;
+		text-transform: uppercase;
+		color: var(--point-green);
+		margin-bottom: 20px;
+	}
+	.cases-hero-title {
+		font-size: clamp(36px, 5vw, 64px);
+		font-weight: 800;
+		color: var(--white);
+		letter-spacing: -1.5px;
+		line-height: 1.15;
+		margin-bottom: 20px;
+	}
+	.cases-hero-desc {
+		font-size: 17px;
+		color: var(--white-op-60);
+		max-width: 540px;
+		margin: 0 auto;
+		line-height: 1.7;
+	}
+
+	/* ── Filter ── */
+	.cases-filter-bar {
+		background: var(--white);
+		border-bottom: 1px solid var(--n-100);
+		position: sticky;
+		top: 72px;
+		z-index: 100;
+	}
+	.cases-filter-inner {
+		max-width: 1280px;
+		margin: 0 auto;
+		padding: 0 48px;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		overflow-x: auto;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+	}
+	.cases-filter-inner::-webkit-scrollbar { display: none; }
+	.cases-filter-btn {
+		flex-shrink: 0;
+		padding: 14px 20px;
+		background: none;
+		border: none;
+		border-bottom: 2px solid transparent;
+		font-family: inherit;
+		font-size: 15px;
+		font-weight: 500;
+		color: var(--n-500);
+		cursor: pointer;
+		transition: color 0.2s, border-color 0.2s;
+		white-space: nowrap;
+	}
+	.cases-filter-btn:hover { color: var(--n-900); }
+	.cases-filter-btn.active {
+		color: var(--n-900);
+		font-weight: 700;
+		border-bottom-color: var(--n-900);
+	}
+
+	/* ── Grid ── */
+	.cases-body {
+		background: var(--n-75);
+		padding: 64px 48px 100px;
+	}
+	.cases-body-inner {
+		max-width: 1280px;
+		margin: 0 auto;
+	}
+	.cases-count {
+		font-size: 14px;
+		color: var(--n-500);
+		margin-bottom: 28px;
+	}
+	.cases-count strong {
+		color: var(--n-900);
+		font-weight: 700;
+	}
+	.cases-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 24px;
+	}
+	.case-card {
+		background: var(--white);
+		border-radius: 16px;
+		overflow: hidden;
+		border: 1px solid var(--n-100);
+		display: flex;
+		flex-direction: column;
+		transition: box-shadow 0.25s, transform 0.25s;
+		cursor: pointer;
+		text-decoration: none;
+		color: inherit;
+	}
+	.case-card:hover {
+		box-shadow: 0 12px 40px rgba(0,0,0,0.10);
+		transform: translateY(-3px);
+	}
+	.case-card.hidden { display: none; }
+
+	.case-card-thumb {
+		position: relative;
+		height: 160px;
+		background: var(--n-50);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+	}
+	.case-card-thumb-logo {
+		font-size: 28px;
+		font-weight: 900;
+		color: var(--n-300);
+		letter-spacing: -1px;
+		user-select: none;
+	}
+	.case-card-thumb img {
+		max-width: 160px;
+		max-height: 60px;
+		object-fit: contain;
+		filter: grayscale(1);
+		opacity: 0.5;
+	}
+	.case-badge {
+		position: absolute;
+		top: 14px;
+		left: 14px;
+		padding: 4px 10px;
+		border-radius: 100px;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.3px;
+		background: rgba(76,184,72,0.12);
+		color: var(--point-green);
+		border: 1px solid rgba(76,184,72,0.3);
+	}
+	.case-card-body {
+		padding: 24px;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		flex: 1;
+	}
+	.case-card-company {
+		font-size: 18px;
+		font-weight: 800;
+		color: var(--n-900);
+		letter-spacing: -0.3px;
+	}
+	.case-card-desc {
+		font-size: 14px;
+		color: var(--n-600);
+		line-height: 1.7;
+		flex: 1;
+	}
+	.case-card-more {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--action-basic);
+		margin-top: 4px;
+	}
+	.case-card-more::after {
+		content: '→';
+		transition: transform 0.2s;
+	}
+	.case-card:hover .case-card-more::after { transform: translateX(4px); }
+
+	/* ── Empty ── */
+	.cases-empty {
+		display: none;
+		grid-column: 1/-1;
+		text-align: center;
+		padding: 80px 0;
+		color: var(--n-400);
+		font-size: 16px;
+	}
+
+	@media (max-width: 1024px) {
+		.cases-hero { padding: 140px 24px 64px; }
+		.cases-filter-inner { padding: 0 24px; }
+		.cases-body { padding: 48px 24px 80px; }
+		.cases-grid { grid-template-columns: repeat(2, 1fr); }
+	}
+	@media (max-width: 640px) {
+		.cases-grid { grid-template-columns: 1fr; }
+		.cases-filter-btn { font-size: 14px; padding: 12px 14px; }
+	}
+	</style>
+</head>
+<body>
+
+<div id="wrap" class="wrap">
+<div id="container" class="container container-main">
+
+<!-- ── Header (same as main) ── -->
+<header id="header" class="header">
+<div class="inner is-full">
+	<div class="header-left">
+		<h1 class="logo-wrap">
+			<a href="/" class="logo pack-center bg-mask"><img class="logo-img" src="/@resource/images/@common/nkia-logo.png" alt="Nkia"></a>
+		</h1>
+	</div>
+
+	<nav id="nav" class="nav">
+	<ul class="gnb-list" data-lenis-prevent>
+
+	<li>
+		<a href="/intro" class="depth-1"><span>회사 소개</span></a>
+		<ul class="depth-2">
+			<li><a href="/intro"><span>소개</span></a></li>
+			<li><a href="/ci"><span>CI</span></a></li>
+			<li><a href="/contact"><span>Contact us</span></a></li>
+		</ul>
+	</li>
+
+	<li>
+		<a href="/service" class="depth-1"><span>서비스 소개</span></a>
+		<ul class="depth-2 mega-menu">
+			<li class="mega-col">
+				<a href="/service/ai" class="mega-col-title"><span>AI 솔루션</span></a>
+				<ul class="mega-col-items">
+					<li><a href="/service/ai"><b>AIOps</b><span>AI 기반 IT 운영 지능화</span></a></li>
+				</ul>
+			</li>
+			<li class="mega-col">
+				<a href="/service/itsm" class="mega-col-title"><span>IT 운영 관리</span></a>
+				<ul class="mega-col-items">
+					<li><a href="/service/itsm/sms"><b>SMS</b><span>서버 관리</span></a></li>
+					<li><a href="/service/itsm/nms"><b>NMS</b><span>네트워크 관리</span></a></li>
+					<li><a href="/service/itsm/apm"><b>APM</b><span>애플리케이션 관리</span></a></li>
+					<li><a href="/service/itsm/dpm"><b>DPM</b><span>데이터베이스 관리</span></a></li>
+					<li><a href="/service/itsm/kcm"><b>KCM</b><span>클라우드 관리</span></a></li>
+					<li><a href="/service/itsm/lms"><b>LMS</b><span>통합 로그 관리</span></a></li>
+					<li><a href="/service/itsm/doms"><b>DOMS</b><span>상면 관리</span></a></li>
+				</ul>
+			</li>
+			<li class="mega-col">
+				<a href="/service/itservice" class="mega-col-title"><span>IT 서비스 관리</span></a>
+				<ul class="mega-col-items">
+					<li><a href="/service/itservice/itsm"><b>ITSM</b><span>IT 서비스 운영 관리</span></a></li>
+					<li><a href="/service/itservice/itam"><b>ITAM</b><span>IT 자산관리</span></a></li>
+					<li><a href="/service/itservice/sop"><b>표준운영절차</b><span>운영 프로세스 표준화</span></a></li>
+					<li><a href="/service/itservice/pm"><b>예방점검체계</b><span>장애 사전 예방 관리</span></a></li>
+				</ul>
+			</li>
+			<li class="mega-col">
+				<a href="/service/automation" class="mega-col-title"><span>IT 운영 자동화</span></a>
+				<ul class="mega-col-items">
+					<li><a href="/service/automation"><b>AUTOMATION</b><span>운영 자동화</span></a></li>
+				</ul>
+			</li>
+			<li class="mega-col">
+				<a href="/service/visual" class="mega-col-title"><span>시각화 솔루션</span></a>
+				<ul class="mega-col-items">
+					<li><a href="/service/visual"><b>DASHBOARD</b><span>통합 대시보드</span></a></li>
+				</ul>
+			</li>
+			<li class="mega-col">
+				<a href="/service/iot" class="mega-col-title"><span>IoT 플랫폼</span></a>
+				<ul class="mega-col-items">
+					<li><a href="/service/iot"><b>WSS</b><span>와이어로프 안전 관리</span></a></li>
+				</ul>
+			</li>
+		</ul>
+	</li>
+
+	<li class="is-active">
+		<a href="/cases" class="depth-1"><span>고객 사례</span></a>
+		<ul class="depth-2"></ul>
+	</li>
+
+	<li>
+		<a href="/news" class="depth-1"><span>미디어 센터</span></a>
+		<ul class="depth-2">
+			<li><a href="/news"><span>NEWS</span></a></li>
+			<li><a href="/library"><span>Library</span></a></li>
+			<li><a href="/blog"><span>Blog</span></a></li>
+			<li><a href="/faq"><span>FAQ</span></a></li>
+		</ul>
+	</li>
+
+	<li>
+		<a href="/talent" class="depth-1"><span>인재 채용</span></a>
+		<ul class="depth-2">
+			<li><a href="/talent"><span>채용안내</span></a></li>
+			<li><a href="/recruit"><span>채용공고</span></a></li>
+		</ul>
+	</li>
+
+	</ul>
+	<div class="video-wrap round-10">
+		<video autoplay muted loop playsinline>
+			<source src="/@resource/videos/hiteco_nav.mp4" type="video/mp4">
+		</video>
+	</div>
+	<div class="nav-bg"></div>
+	</nav>
+
+	<div class="header-right">
+		<div class="button-area util-wrap">
+			<div class="lang-switch" id="langSwitch">
+				<button type="button" class="btn lang-btn" id="langBtn" aria-expanded="false">
+					<img class="lang-globe" src="/@resource/images/@ico/global.svg" alt="language" width="24" height="24">
+				</button>
+				<ul class="lang-dropdown" id="langDropdown">
+					<li><button type="button" class="lang-option active" data-lang="ko">KOR</button></li>
+					<li><button type="button" class="lang-option" data-lang="en">ENG</button></li>
+				</ul>
+			</div>
+			<button type="button" class="btn menu">
+				<i class="ico mask-menu"></i>
+			</button>
+		</div>
+	</div>
+</div>
+</header>
+
+<!-- ── Main ── -->
+<main id="content" class="content">
+
+	<!-- Hero -->
+	<div class="cases-hero">
+		<span class="cases-hero-label">Customer Stories</span>
+		<h1 class="cases-hero-title">고객 사례</h1>
+		<p class="cases-hero-desc">다양한 산업 분야의 기업들이 Polestar로<br>IT 운영 혁신을 실현하고 있습니다.</p>
+	</div>
+
+	<!-- Filter Bar -->
+	<div class="cases-filter-bar">
+		<div class="cases-filter-inner">
+			<button class="cases-filter-btn active" data-filter="all">전체</button>
+			<button class="cases-filter-btn" data-filter="금융">금융</button>
+			<button class="cases-filter-btn" data-filter="제조">제조</button>
+			<button class="cases-filter-btn" data-filter="공공">공공</button>
+			<button class="cases-filter-btn" data-filter="통신">통신</button>
+			<button class="cases-filter-btn" data-filter="유통/물류">유통/물류</button>
+			<button class="cases-filter-btn" data-filter="IT서비스">IT서비스</button>
+			<button class="cases-filter-btn" data-filter="에너지">에너지</button>
+		</div>
+	</div>
+
+	<!-- Cases Body -->
+	<div class="cases-body">
+		<div class="cases-body-inner">
+			<p class="cases-count">총 <strong id="caseCount">9</strong>개의 고객 사례</p>
+
+			<div class="cases-grid" id="casesGrid">
+
+				<a href="#" class="case-card" data-category="금융">
+					<div class="case-card-thumb">
+						<span class="case-card-thumb-logo">KB</span>
+						<span class="case-badge">금융</span>
+					</div>
+					<div class="case-card-body">
+						<p class="case-card-company">KB국민은행</p>
+						<p class="case-card-desc">하이브리드 클라우드 환경 통합 관리로 운영 비용 40% 절감 및 장애 대응 속도 3배 향상</p>
+						<span class="case-card-more">자세히 보기</span>
+					</div>
+				</a>
+
+				<a href="#" class="case-card" data-category="제조">
+					<div class="case-card-thumb">
+						<span class="case-card-thumb-logo">삼성</span>
+						<span class="case-badge">제조</span>
+					</div>
+					<div class="case-card-body">
+						<p class="case-card-company">삼성전자</p>
+						<p class="case-card-desc">전사 IT 인프라 통합 모니터링 구축으로 장애 대응 시간 70% 단축, 시스템 가용성 99.99% 달성</p>
+						<span class="case-card-more">자세히 보기</span>
+					</div>
+				</a>
+
+				<a href="#" class="case-card" data-category="에너지">
+					<div class="case-card-thumb">
+						<span class="case-card-thumb-logo">KEPCO</span>
+						<span class="case-badge">에너지</span>
+					</div>
+					<div class="case-card-body">
+						<p class="case-card-company">한국전력공사</p>
+						<p class="case-card-desc">AIOps 기반 예측 정비 도입으로 전력 설비 가용성 99.9% 달성 및 예방 정비 비용 30% 절감</p>
+						<span class="case-card-more">자세히 보기</span>
+					</div>
+				</a>
+
+				<a href="#" class="case-card" data-category="통신">
+					<div class="case-card-thumb">
+						<span class="case-card-thumb-logo">SKT</span>
+						<span class="case-badge">통신</span>
+					</div>
+					<div class="case-card-body">
+						<p class="case-card-company">SK텔레콤</p>
+						<p class="case-card-desc">5G 네트워크 인프라 AIOps 기반 자동화 운영 체계 구축으로 네트워크 품질 관리 고도화</p>
+						<span class="case-card-more">자세히 보기</span>
+					</div>
+				</a>
+
+				<a href="#" class="case-card" data-category="유통/물류">
+					<div class="case-card-thumb">
+						<span class="case-card-thumb-logo">CJ</span>
+						<span class="case-badge">유통/물류</span>
+					</div>
+					<div class="case-card-body">
+						<p class="case-card-company">CJ대한통운</p>
+						<p class="case-card-desc">물류 IT 시스템 통합 모니터링 구축으로 배송 서비스 안정성 강화 및 운영 효율 50% 개선</p>
+						<span class="case-card-more">자세히 보기</span>
+					</div>
+				</a>
+
+				<a href="#" class="case-card" data-category="IT서비스">
+					<div class="case-card-thumb">
+						<span class="case-card-thumb-logo">LG CNS</span>
+						<span class="case-badge">IT서비스</span>
+					</div>
+					<div class="case-card-body">
+						<p class="case-card-company">LG CNS</p>
+						<p class="case-card-desc">MSP 환경의 다중 고객사 통합 운영 관리 체계 수립으로 SLA 준수율 100% 달성</p>
+						<span class="case-card-more">자세히 보기</span>
+					</div>
+				</a>
+
+				<a href="#" class="case-card" data-category="공공">
+					<div class="case-card-thumb">
+						<span class="case-card-thumb-logo">NHIS</span>
+						<span class="case-badge">공공</span>
+					</div>
+					<div class="case-card-body">
+						<p class="case-card-company">국민건강보험공단</p>
+						<p class="case-card-desc">공공 IT 서비스 운영 자동화로 야간 장애 대응 무인화 실현, 24/7 안정 운영 구현</p>
+						<span class="case-card-more">자세히 보기</span>
+					</div>
+				</a>
+
+				<a href="#" class="case-card" data-category="유통/물류">
+					<div class="case-card-thumb">
+						<span class="case-card-thumb-logo">롯데</span>
+						<span class="case-badge">유통/물류</span>
+					</div>
+					<div class="case-card-body">
+						<p class="case-card-company">롯데쇼핑</p>
+						<p class="case-card-desc">전국 매장 IoT 디바이스 및 POS 시스템 통합 모니터링으로 고객 서비스 중단 90% 감소</p>
+						<span class="case-card-more">자세히 보기</span>
+					</div>
+				</a>
+
+				<a href="#" class="case-card" data-category="제조">
+					<div class="case-card-thumb">
+						<span class="case-card-thumb-logo">HMC</span>
+						<span class="case-badge">제조</span>
+					</div>
+					<div class="case-card-body">
+						<p class="case-card-company">현대자동차</p>
+						<p class="case-card-desc">스마트팩토리 IoT 통합 관리 플랫폼 구축으로 생산 라인 가동률 향상 및 설비 이상 탐지 자동화</p>
+						<span class="case-card-more">자세히 보기</span>
+					</div>
+				</a>
+
+				<div class="cases-empty" id="casesEmpty">해당 카테고리의 사례가 없습니다.</div>
+
+			</div>
+		</div>
+	</div>
+
+</main>
+
+<!-- ── Footer ── -->
+<footer id="footer" class="footer">
+<div class="inner">
+	<div class="max-1752 foot-group">
+		<div class="foot-header">
+			<div class="logo img-wrap">
+				<img src="/@resource/images/main/nkia-logo.png" alt="NKIA" style="width: 50%; height: auto;">
+			</div>
+		</div>
+		<div class="foot-content pack-basic items-stretch mo-col">
+		<div class="nav-wrap">
+			<ul class="pack-basic">
+				<li class="pack-down gap-24">
+					<a href="/intro" class="depth-1"><span>회사 소개</span></a>
+					<ul class="pack-down depth-2">
+						<li><a href="/intro"><span>소개</span></a></li>
+						<li><a href="/ci"><span>CI</span></a></li>
+						<li><a href="/contact"><span>Contact us</span></a></li>
+					</ul>
+				</li>
+				<li class="pack-down gap-24">
+					<a href="/service" class="depth-1"><span>서비스 소개</span></a>
+					<ul class="pack-down depth-2">
+						<li><a href="/service/ai"><span>AI 솔루션</span></a></li>
+						<li><a href="/service/itsm"><span>IT 운영관리</span></a></li>
+						<li><a href="/service/itservice"><span>IT 서비스 관리</span></a></li>
+						<li><a href="/service/automation"><span>IT 운영자동화</span></a></li>
+						<li><a href="/service/visual"><span>시각화 솔루션</span></a></li>
+						<li><a href="/service/iot"><span>IoT 플랫폼</span></a></li>
+					</ul>
+				</li>
+				<li class="pack-down gap-24">
+					<a href="/cases" class="depth-1"><span>고객 사례</span></a>
+					<ul class="pack-down depth-2"></ul>
+				</li>
+				<li class="pack-down gap-24">
+					<a href="/news" class="depth-1"><span>미디어 센터</span></a>
+					<ul class="pack-down depth-2">
+						<li><a href="/news"><span>NEWS</span></a></li>
+						<li><a href="/library"><span>Library</span></a></li>
+						<li><a href="/blog"><span>Blog</span></a></li>
+						<li><a href="/faq"><span>FAQ</span></a></li>
+					</ul>
+				</li>
+				<li class="pack-down gap-24">
+					<a href="/talent" class="depth-1"><span>인재 채용</span></a>
+					<ul class="pack-down depth-2">
+						<li><a href="/talent"><span>채용안내</span></a></li>
+						<li><a href="/recruit"><span>채용공고</span></a></li>
+					</ul>
+				</li>
+			</ul>
+		</div>
+		<div class="info-wrap pack-basic justify-end">
+			<div class="box-wrap pack-down">
+				<ul class="pack-down gap-8">
+					<li><a href="/recruit"><span>인재채용</span></a></li>
+					<li><a href="/privacy"><span>개인정보처리방침</span></a></li>
+					<li><a href="/library/list/1?t=2"><span>카달로그</span></a></li>
+				</ul>
+				<address>
+					<span>경기도 성남시 분당구 대왕판교로 660 유스페이스1 B동 10층</span>
+					<span>TEL. 02-2057-8724</span>
+					<span>FAX. 02-2057-8725</span>
+					<span>e-mail. <span style="text-transform:none;">marketing@nkia.co.kr</span></span>
+				</address>
+				<div class="family-wrap">
+					<button type="button" class="btn family uppercase"><span>Family site</span></button>
+					<ul class="pack-down">
+						<li><a href="https://nkia.co.kr/" target="_blank"><span>NLT</span></a></li>
+						<li><a href="https://nkia.co.kr/" target="_blank"><span>MAPAL HiTECO</span></a></li>
+					</ul>
+				</div>
+				<div class="award-wrap">
+					<div class="img-wrap">
+						<img src="/@resource/images/esg/esg-icon.png" alt="ecovadis">
+					</div>
+				</div>
+			</div>
+		</div>
+		<p class="copy"><span>©Nkia Co., Ltd.</span></p>
+		</div>
+	</div>
+</div>
+</footer>
+
+</div><!-- /container -->
+</div><!-- /wrap -->
+
+<script src="/@resource/js/lib/gsap.min.js"></script>
+<script src="/@resource/js/lib/ScrollTrigger.min.js"></script>
+<script src="/@resource/js/lib/lenis.min.js"></script>
+
+<script>
+(function () {
+	const tabs = document.querySelectorAll('.cases-filter-btn');
+	const cards = document.querySelectorAll('.case-card');
+	const countEl = document.getElementById('caseCount');
+	const emptyEl = document.getElementById('casesEmpty');
+
+	function applyFilter(filter) {
+		let count = 0;
+		cards.forEach(function (card) {
+			const match = filter === 'all' || card.dataset.category === filter;
+			card.classList.toggle('hidden', !match);
+			if (match) count++;
+		});
+		countEl.textContent = count;
+		emptyEl.style.display = count === 0 ? 'block' : 'none';
+	}
+
+	tabs.forEach(function (tab) {
+		tab.addEventListener('click', function () {
+			tabs.forEach(function (t) { t.classList.remove('active'); });
+			tab.classList.add('active');
+			applyFilter(tab.dataset.filter);
+		});
+	});
+})();
+
+// lang switch
+(function() {
+	const sw = document.getElementById('langSwitch');
+	const btn = document.getElementById('langBtn');
+	const opts = document.querySelectorAll('.lang-option');
+	const curr = btn && btn.querySelector('.lang-current');
+	if (!btn) return;
+	btn.addEventListener('click', function(e) {
+		e.stopPropagation();
+		const open = sw.classList.toggle('open');
+		btn.setAttribute('aria-expanded', open);
+	});
+	opts.forEach(function(opt) {
+		opt.addEventListener('click', function() {
+			opts.forEach(function(o) { o.classList.remove('active'); });
+			opt.classList.add('active');
+			sw.classList.remove('open');
+			btn.setAttribute('aria-expanded', 'false');
+		});
+	});
+	document.addEventListener('click', function() {
+		sw.classList.remove('open');
+		btn.setAttribute('aria-expanded', 'false');
+	});
+})();
+</script>
+
+</body>
+</html>

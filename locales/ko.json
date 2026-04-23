@@ -1,0 +1,118 @@
+{
+  "nav": {
+    "inquiry": "도입 문의하기",
+    "group_intro": "그룹 소개",
+    "group_sub": {
+      "intro": "소개",
+      "message": "인사말",
+      "history": "연혁",
+      "ci": "CI"
+    },
+    "company": "서비스 소개",
+    "company_sub": {
+      "mapal": "AI 솔루션",
+      "hiteco": "IT 운영관리",
+      "tams": "IT 서비스관리",
+      "nlt": "IT 운영자동화"
+    },
+    "esg": "지속가능경영",
+    "esg_sub": {
+      "overview": "ESG 개요",
+      "environmental": "Environmental",
+      "social": "Social",
+      "governance": "Governance",
+      "report": "지속가능경영 보고서"
+    },
+    "media": "미디어 센터",
+    "media_sub": {
+      "news": "NEWS",
+      "library": "Library"
+    },
+    "recruit": "인재 채용",
+    "recruit_sub": {
+      "talent": "인재",
+      "culture": "문화",
+      "recruit": "채용"
+    }
+  },
+
+  "intro": {
+    "header": {
+      "line1": "복잡함을 줄이고 더 빠르게 이해하며",
+      "line2": "지속 가능한 성장을 만들어갑니다",
+      "label": "그룹 소개"
+    },
+
+    "makeit": {
+      "title": "복잡한 IT 환경을 하나로 통합하는",
+      "subtitle": "Total Engineering & Smart Manufacturing Group",
+      "desc1": "IT 모니터링, 서비스 관리, 자동화, AI 분석을 단일 플랫폼에서 통합 제공하는 NKIA Polestar.",
+      "desc2": "분산된 IT 환경에서 발생하는 복잡성을 줄이고, 실시간으로 모니터링합니다.",
+      "desc3": "축적된 경험과 기술력으로 AI 기반 통합 IT 운영의 새로운 기준을 제시합니다.",
+      "slogan": "Fast. Smart. Simple.",
+      "badge": "AI 기반 통합 운영",
+      "grid1": "엔키아의 슬로건 \"Make it Simple!\"은 복잡한 산업 속 핵심 문제를 명확하고 효율적으로 해결하겠다는 우리의 기술 철학을 담고 있습니다.",
+      "grid2": "우리가 말하는 'Simple'은 단순함이 아니라, 불필요한 것을 지우고 가장 중요한 핵심에 집중하는 힘입니다. 이는 고객의 경쟁력을 높이는 정교한 해답을 찾기 위한 우리의 태도입니다.",
+      "grid3": "글로벌 IT시장에서 엔키아의 이름을 자랑스럽게 발견할 수 있도록, 기술 혁신과 서비스 고도화를 지속합니다. IT서비스 운영의 본질을 이해하는 전문 기업으로 고객과 함께 성장합니다."
+    },
+
+    "journey": {
+      "title": "Nkia의 여정은 기술 혁신의 길을 밝히며 더 스마트한 IT 운영의 넓혀갑니다",
+      "download": "회사소개서 다운로드",
+      "mission": {
+        "label": "Mission",
+        "title": "대한민국 IT 운영 혁신을 선도하는 기업",
+        "desc": "고객의 IT 환경에 안정과 신뢰를 제공하며, 임직원이 자부심을 느끼고, 사회와 함께 성장하는 기업문화를 지향합니다."
+      },
+      "vision_long": {
+        "label": "Long-Term Vision",
+        "title": "Our Journey for Human Technology",
+        "desc": "AI와 기술 혁신을 통해 IT 운영의 패러다임을 바꾸며, 더 효율적이고 지능적인 디지털 생태계를 만들어갑니다."
+      },
+      "vision": {
+        "label": "Vision",
+        "title": "GLOBAL NKIA",
+        "desc1": "Nkia는 기술 혁신과 AI 플랫폼 고도화를 통해 IT 운영 시장에서 새로운 도약점을 만들어갑니다.",
+        "desc2": "IT모니터링·서비스 관리·자동화·AI 분석을 하나로 통합하여, 고객에게 최고의 IT운영 경험을 제공하겠다는 엔키아의 약속입니다."
+      }
+    },
+
+    "message": {
+      "line1": "Nkia는 기술과 신뢰를 바탕으로",
+      "line2": "대한민국 IT 운영의 새로운 기준을 만들어가며,",
+      "line3": "더 나은 디지털 미래를",
+      "line4": "함께 열어갑니다."
+    },
+
+    "feature": {
+      "item1": {
+        "title": "IT서비스가 장애 없이 건강하게 운영되도록 지원합니다.",
+        "caption": "무중단 운영"
+      },
+      "item2": {
+        "title": "IT인프라의 장애와 성능을 실시간으로 모니터링합니다.",
+        "caption": "실시간 모니터링"
+      },
+      "item3": {
+        "title": "대한민국 SW 대상 수상, Korea SW Top Vendor 50 선정.",
+        "caption": "수상 실적"
+      },
+      "item4": {
+        "title": "글로벌 IT시장에서 엔키아의 이름을 빛냅니다.",
+        "caption": "글로벌 도약"
+      }
+    }
+  },
+
+  "footer": {
+    "tel": "TEL. +82 1661-0091",
+    "email": "E-mail. mh@mapalhiteco.com",
+    "address": "경기도 시흥시 엠티브이24로 27",
+    "links": {
+      "recruit": "인재채용",
+      "privacy": "개인정보처리방침",
+      "catalogue": "카달로그"
+    },
+    "copyright": "©HiTECO GROUP."
+  }
+}

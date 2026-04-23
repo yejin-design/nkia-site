@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>엔키아 Nkia | 통합 IT 운영 관리 플랫폼 Polestar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0a0e1a;
+      --navy2: #0d1426;
+      --blue-dark: #0f1f3d;
+      --blue-mid: #1a3a6b;
+      --blue-accent: #2563eb;
+      --blue-light: #3b82f6;
+      --cyan: #06b6d4;
+      --white: #ffffff;
+      --gray-100: #f1f5f9;
+      --gray-300: #cbd5e1;
+      --gray-500: #64748b;
+      --gray-700: #334155;
+      --text-muted: rgba(255,255,255,0.6);
+      --text-sub: rgba(255,255,255,0.4);
+      --border: rgba(255,255,255,0.08);
+      --font-kr: 'Noto Sans KR', sans-serif;
+      --font-en: 'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-kr);
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--blue-mid); border-radius: 2px; }
+
+    /* ─── HEADER ─── */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 48px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease;
+    }
+    #header.scrolled {
+      background: rgba(10, 14, 26, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--blue-accent), var(--cyan));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 14px;
+      color: white;
+      letter-spacing: -0.5px;
+    }
+    .logo-text {
+      font-family: var(--font-en);
+      font-size: 20px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -0.5px;
+    }
+    .logo-text span {
+      color: var(--cyan);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+    .header-nav > li { position: relative; }
+    .header-nav > li > a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .header-nav > li > a:hover {
+      color: white;
+      background: rgba(255,255,255,0.06);
+    }
+    .header-nav > li > a .arrow {
+      font-size: 10px;
+      opacity: 0.5;
+      transition: transform 0.2s;
+    }
+    .header-nav > li:hover > a .arrow { transform: rotate(180deg); }
+
+    /* Dropdown */
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(13, 20, 38, 0.96);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      min-width: 200px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-50%) translateY(-8px);
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+    .header-nav > li:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+    .dropdown a {
+      display: block;
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .dropdown a:hover {
+      background: rgba(37, 99, 235, 0.15);
+      color: white;
+    }
+
+    .btn-inquiry {
+      padding: 10px 24px;
+      background: linear-gradient(135deg, var(--blue-accent), var(--blue-light));
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-kr);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-inquiry:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--navy);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 40%, rgba(37,99,235,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 20% 80%, rgba(6,182,212,0.10) 0%, transparent 60%),
+        linear-gradient(180deg, var(--navy) 0%, var(--navy2) 100%);
+    }
+
+    /* Grid lines */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(37,99,235,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+      animation: orbFloat 8s ease-in-out infinite;
+    }
+    .orb-1 {
+      width: 500px; height: 500px;
+      background: var(--blue-accent);
+      top: -100px; right: 10%;
+      animation-delay: 0s;
+    }
+    .orb-2 {
+      width: 300px; height: 300px;
+      background: var(--cyan);
+      bottom: 10%; left: 5%;
+      animation-delay: -3s;
+    }
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 48px;
+      padding-top: 72px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(37,99,235,0.15);
+      border: 1px solid rgba(37,99,235,0.3);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--cyan);
+      margin-bottom: 28px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-title {
+      font-size: clamp(40px, 6vw, 80px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .hero-title .product-name {
+      font-family: var(--font-en);
+      display: block;
+      background: linear-gradient(135deg, var(--white) 30%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-title .main-copy {
+      display: block;
+      color: white;
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-top: 8px;
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 22px);
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-bottom: 12px;
+      max-width: 640px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--text-sub);
+      max-width: 560px;
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .btn-primary {
+      padding: 16px 36px;
+      background: linear-gradient(135deg, var(--blue-accent) 0%, var(--blue-light) 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-family: var(--font-kr);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 32px rgba(37,99,235,0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(37,99,235,0.5);
+    }
+    .btn-secondary {
+      padding: 16px 36px;
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      font-family: var(--font-kr);
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.35);
+    }
+
+    /* Hero scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.4;
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+    .scroll-indicator span {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: white;
+    }
+    .scroll-indicator .line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, white, transparent);
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-section {
+      padding: 24px 0;
+      background: rgba(37,99,235,0.06);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 64px;
+      animation: marquee 25s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      font-family: var(--font-en);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+    .marquee-item .dot { color: var(--cyan); font-size: 18px; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTION COMMONS ─── */
+    section {
+      padding: 120px 48px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .section-wrap {
+      padding: 120px 0;
+      overflow: hidden;
+    }
+    .section-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+    .section-label {
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      color: white;
+      margin-bottom: 20px;
+    }
+    .section-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.8;
+    }
+
+    /* ─── PLATFORM OVERVIEW ─── */
+    #platform {
+      background: var(--navy2);
+    }
+    .platform-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .platform-visual {
+      position: relative;
+      height: 480px;
+    }
+    .platform-card-main {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--blue-dark) 0%, rgba(15,31,61,0.8) 100%);
+      border: 1px solid rgba(37,99,235,0.25);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      overflow: hidden;
+    }
+    .platform-card-main::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 50% 50%, rgba(37,99,235,0.1) 0%, transparent 60%);
+    }
+    .platform-center-icon {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, var(--blue-accent), var(--cyan));
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px;
+      box-shadow: 0 0 60px rgba(37,99,235,0.4);
+      position: relative;
+      z-index: 1;
+    }
+    .platform-center-label {
+      font-family: var(--font-en);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      position: relative;
+      z-index: 1;
+    }
+    .platform-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      padding: 0 24px;
+    }
+    .pill {
+      padding: 8px 16px;
+      background: rgba(37,99,235,0.15);
+      border: 1px solid rgba(37,99,235,0.3);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .platform-text .features-list {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .feature-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: background 0.2s, border-color 0.2s;
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    .feature-item:hover {
+      background: rgba(37,99,235,0.08);
+      border-color: rgba(37,99,235,0.2);
+    }
+    .feature-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.2), rgba(6,182,212,0.2));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .feature-content h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: white;
+    }
+    .feature-content p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ─── AI SECTION ─── */
+    #ai-section {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--blue-dark) 50%, var(--navy) 100%);
+    }
+    .ai-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+    .ai-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .ai-card {
+      padding: 40px 32px;
+      background: rgba(15,31,61,0.6);
+      border: 1px solid rgba(37,99,235,0.2);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .ai-card:hover {
+      border-color: rgba(37,99,235,0.5);
+      transform: translateY(-4px);
+    }
+    .ai-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue-accent), transparent);
+    }
+    .ai-card-num {
+      font-family: var(--font-en);
+      font-size: 60px;
+      font-weight: 900;
+      line-height: 1;
+      color: rgba(37,99,235,0.15);
+      margin-bottom: 24px;
+      letter-spacing: -3px;
+    }
+    .ai-card-icon {
+      font-size: 32px;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .ai-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .ai-card .en-label {
+      font-family: var(--font-en);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .ai-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    /* ─── BEFORE / AFTER ─── */
+    #comparison {
+      background: var(--navy2);
+    }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0;
+      align-items: stretch;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 56px;
+    }
+    .comparison-col {
+      padding: 48px 40px;
+    }
+    .comparison-col.before {
+      background: rgba(255,255,255,0.02);
+    }
+    .comparison-col.after {
+      background: rgba(37,99,235,0.06);
+    }
+    .comparison-divider {
+      width: 1px;
+      background: var(--border);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .comparison-divider-badge {
+      position: absolute;
+      width: 48px; height: 48px;
+      background: var(--blue-accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+      z-index: 1;
+    }
+    .comparison-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+    .comparison-label.before-label { color: var(--gray-500); }
+    .comparison-label.after-label { color: var(--cyan); }
+    .comparison-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .comparison-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .comparison-list.before-list li { color: var(--gray-500); }
+    .comparison-list.after-list li { color: rgba(255,255,255,0.85); }
+    .comparison-list li::before {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .comparison-list.before-list li::before {
+      content: '✗';
+      color: #ef4444;
+    }
+    .comparison-list.after-list li::before {
+      content: '✓';
+      color: var(--cyan);
+    }
+
+    /* ─── STATS ─── */
+    #stats {
+      background: var(--navy);
+      padding: 80px 48px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .stat-item {
+      background: var(--navy2);
+      padding: 48px 40px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .stat-number {
+      font-family: var(--font-en);
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, white, var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* ─── CAPABILITIES ─── */
+    #capabilities {
+      background: var(--navy);
+    }
+    .cap-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+      margin-bottom: 64px;
+    }
+    .cap-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .cap-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .cap-card:hover {
+      background: rgba(37,99,235,0.06);
+      border-color: rgba(37,99,235,0.3);
+      transform: translateY(-4px);
+    }
+    .cap-card-icon {
+      font-size: 28px;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .cap-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .cap-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ─── FAQ ─── */
+    #faq {
+      background: var(--navy2);
+    }
+    /* ─── CUSTOMER CASES ─── */
+    .cases-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 48px 0 48px;
+    }
+    .cases-tab {
+      padding: 9px 22px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--text-muted);
+      font-family: var(--font-kr);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cases-tab:hover {
+      border-color: rgba(37,99,235,0.5);
+      color: white;
+    }
+    .cases-tab.active {
+      background: var(--blue-accent);
+      border-color: var(--blue-accent);
+      color: white;
+    }
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .case-card {
+      position: relative;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+    .case-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(37,99,235,0.4);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+    }
+    .case-card.hidden { display: none; }
+    .case-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 12px;
+      background: rgba(37,99,235,0.12);
+      border: 1px solid rgba(37,99,235,0.25);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cyan);
+      letter-spacing: 0.3px;
+    }
+    .case-logo-wrap {
+      display: flex;
+      align-items: center;
+      height: 48px;
+    }
+    .case-logo-text {
+      font-family: var(--font-kr);
+      font-size: 22px;
+      font-weight: 800;
+      color: rgba(255,255,255,0.15);
+      letter-spacing: -0.5px;
+    }
+    .case-company {
+      font-size: 18px;
+      font-weight: 700;
+      color: white;
+      line-height: 1.3;
+    }
+    .case-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      flex: 1;
+    }
+    .case-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue-light);
+      text-decoration: none;
+      margin-top: 4px;
+      transition: color 0.2s;
+    }
+    .case-link:hover { color: var(--cyan); }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 56px auto 0;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      color: white;
+      font-family: var(--font-kr);
+      font-size: 16px;
+      font-weight: 600;
+      text-align: left;
+      padding: 24px 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: color 0.2s;
+    }
+    .faq-question:hover { color: var(--cyan); }
+    .faq-icon {
+      width: 28px; height: 28px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      transition: transform 0.3s, background 0.2s;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: rgba(37,99,235,0.2);
+    }
+    .faq-answer {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.9;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+      padding-bottom: 24px;
+    }
+
+    /* ─── CTA SECTION ─── */
+    #cta {
+      background: var(--navy);
+      padding: 160px 48px;
+    }
+    .cta-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      padding: 80px;
+      background: linear-gradient(135deg, rgba(15,31,61,0.8) 0%, rgba(37,99,235,0.1) 100%);
+      border: 1px solid rgba(37,99,235,0.2);
+      border-radius: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-inner::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blue-accent), transparent);
+    }
+    .cta-title {
+      font-size: clamp(28px, 3vw, 44px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.2;
+    }
+    .cta-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-top: 16px;
+      line-height: 1.8;
+    }
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .cta-contact {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 8px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: rgba(0,0,0,0.5);
+      border-top: 1px solid var(--border);
+      padding: 64px 48px 40px;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 56px;
+    }
+    .footer-brand p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 16px;
+      line-height: 1.8;
+      max-width: 280px;
+    }
+    .footer-col h5 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray-500);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 12px; }
+    .footer-col a {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: white; }
+    .footer-bottom {
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-links a {
+      font-size: 12px;
+      color: var(--text-sub);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: white; }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 768px) {
+      #header { padding: 0 20px; }
+      .header-nav { display: none; }
+
+      section { padding: 80px 20px; }
+      .section-inner { padding: 0 20px; }
+
+      .hero-content { padding: 0 20px; padding-top: 72px; }
+      .hero-buttons { flex-direction: column; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+
+      .platform-grid { grid-template-columns: 1fr; }
+      .platform-visual { height: 320px; }
+
+      .ai-cards { grid-template-columns: 1fr; }
+      .cap-cards { grid-template-columns: 1fr; }
+      .cap-header { grid-template-columns: 1fr; gap: 24px; }
+
+      .comparison-grid { grid-template-columns: 1fr; }
+      .cases-grid { grid-template-columns: 1fr; }
+      .comparison-divider { display: none; }
+
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .cases-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .cta-inner { grid-template-columns: 1fr; gap: 40px; padding: 40px 28px; }
+
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+
+      #faq { padding-left: 20px; padding-right: 20px; }
+      #cta { padding: 80px 20px; }
+      #stats { padding: 80px 20px; }
+      footer { padding: 48px 20px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<header id="header">
+  <a href="#" class="header-logo">
+    <div class="logo-icon">N</div>
+    <div class="logo-text">nkia<span>.</span></div>
+  </a>
+
+  <nav>
+    <ul class="header-nav">
+      <li>
+        <a href="#">솔루션 <span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="#">통합 모니터링</a>
+          <a href="#">IT 서비스 관리</a>
+          <a href="#">IT 자동화</a>
+          <a href="#">시각화 솔루션</a>
+          <a href="#">IoT 플랫폼</a>
+        </div>
+      </li>
+      <li>
+        <a href="#">AI 솔루션 <span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="#">AIOps</a>
+          <a href="#">이상 탐지</a>
+          <a href="#">AI 분석</a>
+        </div>
+      </li>
+      <li>
+        <a href="#cases">고객사례 <span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="#cases" data-case-filter="all">전체 보기</a>
+          <a href="#cases" data-case-filter="공공">공공</a>
+          <a href="#cases" data-case-filter="금융">금융</a>
+          <a href="#cases" data-case-filter="제조">제조</a>
+          <a href="#cases" data-case-filter="통신">통신</a>
+          <a href="#cases" data-case-filter="유통/물류">유통/물류</a>
+          <a href="#cases" data-case-filter="IT서비스">IT서비스</a>
+        </div>
+      </li>
+      <li><a href="#">회사 소개</a></li>
+      <li><a href="#">고객지원</a></li>
+    </ul>
+  </nav>
+
+  <a href="#cta" class="btn-inquiry">도입 문의</a>
+</header>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      AI-Powered IT Operations Platform
+    </div>
+
+    <h1 class="hero-title">
+      <span class="product-name">Polestar</span>
+      <span class="main-copy">AI 기반 IT 운영관리의<br>새로운 기준</span>
+    </h1>
+
+    <p class="hero-sub">IT 운영의 모든 것을 하나의 플랫폼으로</p>
+    <p class="hero-desc">AI로 진화한 통합 플랫폼을 통해 운영 효율과 서비스 안정성을 동시에 확보하세요.</p>
+
+    <div class="hero-buttons">
+      <a href="#platform" class="btn-primary">플랫폼 살펴보기 →</a>
+      <a href="#cta" class="btn-secondary">데모 신청</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════ MARQUEE ═══════════════════ -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="dot">·</span> Unified Monitoring</div>
+    <div class="marquee-item"><span class="dot">·</span> AIOps</div>
+    <div class="marquee-item"><span class="dot">·</span> IT Service Management</div>
+    <div class="marquee-item"><span class="dot">·</span> Automation</div>
+    <div class="marquee-item"><span class="dot">·</span> Anomaly Detection</div>
+    <div class="marquee-item"><span class="dot">·</span> AI Analytics</div>
+    <div class="marquee-item"><span class="dot">·</span> IoT Platform</div>
+    <div class="marquee-item"><span class="dot">·</span> Visualization</div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item"><span class="dot">·</span> Unified Monitoring</div>
+    <div class="marquee-item"><span class="dot">·</span> AIOps</div>
+    <div class="marquee-item"><span class="dot">·</span> IT Service Management</div>
+    <div class="marquee-item"><span class="dot">·</span> Automation</div>
+    <div class="marquee-item"><span class="dot">·</span> Anomaly Detection</div>
+    <div class="marquee-item"><span class="dot">·</span> AI Analytics</div>
+    <div class="marquee-item"><span class="dot">·</span> IoT Platform</div>
+    <div class="marquee-item"><span class="dot">·</span> Visualization</div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PLATFORM ═══════════════════ -->
+<div class="section-wrap" id="platform" style="background: var(--navy2);">
+  <div class="section-inner">
+    <div class="platform-grid">
+      <div class="platform-visual" id="platform-visual">
+        <div class="platform-card-main">
+          <div class="platform-center-icon">⚡</div>
+          <div class="platform-center-label">Polestar</div>
+          <div class="platform-pills">
+            <span class="pill">모니터링</span>
+            <span class="pill">ITSM</span>
+            <span class="pill">AIOps</span>
+            <span class="pill">자동화</span>
+            <span class="pill">시각화</span>
+            <span class="pill">IoT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="platform-text">
+        <p class="section-label">One Platform. Total IT Operations</p>
+        <h2 class="section-title">모든 IT 운영을<br>하나로 통합</h2>
+        <p class="section-desc">Polestar는 모니터링과 ITSM, 자동화, AIOps를 하나로 통합해 IT 운영을 지능적으로 연결하고 자동화합니다.</p>
+
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-icon">🔭</div>
+            <div class="feature-content">
+              <h4>통합 모니터링</h4>
+              <p>모든 IT 인프라를 하나의 대시보드에서 실시간으로 모니터링합니다.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🎫</div>
+            <div class="feature-content">
+              <h4>IT 서비스 관리 (ITSM)</h4>
+              <p>장애 접수부터 처리까지 통합 워크플로우로 운영 효율을 높입니다.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🤖</div>
+            <div class="feature-content">
+              <h4>자동화 운영</h4>
+              <p>반복적인 운영 업무를 자동화하여 효율성과 대응 속도를 향상합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ AI SECTION ═══════════════════ -->
+<div class="section-wrap" id="ai-section" style="background: linear-gradient(180deg, var(--navy) 0%, var(--blue-dark) 50%, var(--navy) 100%);">
+  <div class="section-inner">
+    <div class="ai-header">
+      <p class="section-label">AI Intelligence</p>
+      <h2 class="section-title">AI가 운영의 모든 것을 해결합니다</h2>
+      <p class="section-desc" style="max-width:560px; margin:0 auto;">실시간 성능을 분석하여 서비스 상태를 정확히 파악하고, 이상 징후를 사전에 감지합니다.</p>
+    </div>
+    <div class="ai-cards">
+      <div class="ai-card">
+        <div class="ai-card-num">01</div>
+        <span class="ai-card-icon">💬</span>
+        <h3>Ask Lucida</h3>
+        <span class="en-label">Ask</span>
+        <p>AI에게 질문하면 필요한 정보와 원인을 즉시 제공합니다. 복잡한 장애 상황도 자연어로 즉시 파악하세요.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-num">02</div>
+        <span class="ai-card-icon">🔍</span>
+        <h3>이상 탐지 & 예측</h3>
+        <span class="en-label">Detect</span>
+        <p>AI가 실시간으로 시스템을 모니터링하고, 장애 발생 전에 이상 징후를 자동으로 감지하고 예측합니다.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-num">03</div>
+        <span class="ai-card-icon">📝</span>
+        <h3>AI Writing</h3>
+        <span class="en-label">Report</span>
+        <p>장애 원인 분석부터 보고서 작성까지 AI가 자동으로 처리합니다. 운영 담당자의 업무 부담을 획기적으로 줄입니다.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ CAPABILITIES ═══════════════════ -->
+<div class="section-wrap" id="capabilities" style="background: var(--navy);">
+  <div class="section-inner">
+    <div class="cap-header">
+      <div>
+        <p class="section-label">Core Capabilities</p>
+        <h2 class="section-title">Polestar가 지원하는<br>핵심 기능</h2>
+      </div>
+      <p class="section-desc">엔터프라이즈급 IT 인프라부터 클라우드, 온프레미스까지 모든 환경을 지원합니다.</p>
+    </div>
+    <div class="cap-cards">
+      <div class="cap-card">
+        <span class="cap-card-icon">📡</span>
+        <h4>실시간 인프라 모니터링</h4>
+        <p>서버, 네트워크, 스토리지, 클라우드 자원을 실시간으로 통합 모니터링합니다.</p>
+      </div>
+      <div class="cap-card">
+        <span class="cap-card-icon">⚙️</span>
+        <h4>자동화 워크플로우</h4>
+        <p>반복 운영 업무를 자동화하여 효율성을 높이고 인적 오류를 최소화합니다.</p>
+      </div>
+      <div class="cap-card">
+        <span class="cap-card-icon">📊</span>
+        <h4>운영 데이터 시각화</h4>
+        <p>복잡한 IT 데이터를 직관적인 대시보드로 시각화하여 빠른 의사결정을 지원합니다.</p>
+      </div>
+      <div class="cap-card">
+        <span class="cap-card-icon">🔗</span>
+        <h4>기존 시스템 연동</h4>
+        <p>레거시 시스템과 최신 클라우드 환경 모두와 유연하게 통합됩니다.</p>
+      </div>
+      <div class="cap-card">
+        <span class="cap-card-icon">🌐</span>
+        <h4>IoT 플랫폼 (WSS)</h4>
+        <p>IoT 디바이스부터 산업 설비까지 통합 관리하는 확장 가능한 플랫폼입니다.</p>
+      </div>
+      <div class="cap-card">
+        <span class="cap-card-icon">🛡️</span>
+        <h4>이상 탐지 & 알림</h4>
+        <p>AI 기반 이상 탐지로 장애 발생 전에 사전 대응하여 서비스 안정성을 확보합니다.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ BEFORE / AFTER ═══════════════════ -->
+<div class="section-wrap" id="comparison" style="background: var(--navy2);">
+  <div class="section-inner">
+    <p class="section-label">Before &amp; After</p>
+    <h2 class="section-title">Polestar 도입 전후 비교</h2>
+    <div class="comparison-grid">
+      <div class="comparison-col before">
+        <div class="comparison-label before-label">기존 운영 환경</div>
+        <ul class="comparison-list before-list">
+          <li>모니터링 도구가 분산되어 통합 관리 불가</li>
+          <li>장애 원인 파악이 어렵고 대응 지연 발생</li>
+          <li>수작업 중심의 반복적인 운영 업무</li>
+          <li>운영 데이터 가시성 부족으로 의사결정 어려움</li>
+          <li>반복적인 운영 업무 증가로 인력 리소스 낭비</li>
+        </ul>
+      </div>
+      <div class="comparison-divider">
+        <div class="comparison-divider-badge">→</div>
+      </div>
+      <div class="comparison-col after">
+        <div class="comparison-label after-label">Polestar 도입 후</div>
+        <ul class="comparison-list after-list">
+          <li>통합 IT 인프라 모니터링으로 단일 관리 체계</li>
+          <li>AI 기반 이상 탐지로 장애 사전 대응 가능</li>
+          <li>실시간 운영 가시성 확보 및 즉각적인 현황 파악</li>
+          <li>자동화 기반 운영 효율 향상으로 인력 절감</li>
+          <li>장애 대응 속도 향상 및 서비스 안정성 확보</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ STATS ═══════════════════ -->
+<div id="stats" style="background: var(--navy); padding: 100px 48px;">
+  <div style="max-width:1280px; margin:0 auto;">
+    <div style="text-align:center; margin-bottom:56px;">
+      <p class="section-label">By The Numbers</p>
+      <h2 class="section-title">숫자로 증명하는 Polestar</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">500<span style="font-size:32px">+</span></div>
+        <div class="stat-label">엔터프라이즈 고객사</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2,000<span style="font-size:32px">+</span></div>
+        <div class="stat-label">프로젝트 납품 실적</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">1M<span style="font-size:32px">+</span></div>
+        <div class="stat-label">모니터링 IT 리소스</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">20<span style="font-size:32px">년</span></div>
+        <div class="stat-label">업계 전문 경력</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ CUSTOMER CASES ═══════════════════ -->
+<div class="section-wrap" id="cases" style="background: var(--navy2);">
+  <div class="section-inner">
+    <div style="text-align:center; margin-bottom:16px;">
+      <p class="section-label">Customer Stories</p>
+      <h2 class="section-title">고객 성공 사례</h2>
+      <p style="color:var(--text-muted); font-size:16px; margin-top:12px; max-width:560px; margin-left:auto; margin-right:auto;">
+        다양한 산업 분야의 기업들이 Polestar로 IT 운영 혁신을 실현하고 있습니다.
+      </p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="cases-filter">
+      <button class="cases-tab active" data-filter="all">전체</button>
+      <button class="cases-tab" data-filter="금융">금융</button>
+      <button class="cases-tab" data-filter="제조">제조</button>
+      <button class="cases-tab" data-filter="공공">공공</button>
+      <button class="cases-tab" data-filter="통신">통신</button>
+      <button class="cases-tab" data-filter="유통/물류">유통/물류</button>
+      <button class="cases-tab" data-filter="IT서비스">IT서비스</button>
+    </div>
+
+    <!-- Cases Grid -->
+    <div class="cases-grid" id="casesGrid">
+
+      <div class="case-card" data-category="금융">
+        <div class="case-tag">금융</div>
+        <div class="case-logo-wrap">
+          <span class="case-logo-text">KB국민은행</span>
+        </div>
+        <h3 class="case-company">KB국민은행</h3>
+        <p class="case-desc">하이브리드 클라우드 환경 통합 관리로 운영 비용 40% 절감 및 장애 대응 속도 3배 향상</p>
+        <a href="#" class="case-link">자세히 보기 →</a>
+      </div>
+
+      <div class="case-card" data-category="제조">
+        <div class="case-tag">제조</div>
+        <div class="case-logo-wrap">
+          <span class="case-logo-text">삼성전자</span>
+        </div>
+        <h3 class="case-company">삼성전자</h3>
+        <p class="case-desc">전사 IT 인프라 통합 모니터링 구축으로 장애 대응 시간 70% 단축, 시스템 가용성 99.99% 달성</p>
+        <a href="#" class="case-link">자세히 보기 →</a>
+      </div>
+
+      <div class="case-card" data-category="공공">
+        <div class="case-tag">공공</div>
+        <div class="case-logo-wrap">
+          <span class="case-logo-text">한국전력공사</span>
+        </div>
+        <h3 class="case-company">한국전력공사</h3>
+        <p class="case-desc">AIOps 기반 예측 정비 도입으로 전력 설비 가용성 99.9% 달성 및 예방 정비 비용 30% 절감</p>
+        <a href="#" class="case-link">자세히 보기 →</a>
+      </div>
+
+      <div class="case-card" data-category="통신">
+        <div class="case-tag">통신</div>
+        <div class="case-logo-wrap">
+          <span class="case-logo-text">SK텔레콤</span>
+        </div>
+        <h3 class="case-company">SK텔레콤</h3>
+        <p class="case-desc">5G 네트워크 인프라 AIOps 기반 자동화 운영 체계 구축으로 네트워크 품질 관리 고도화</p>
+        <a href="#" class="case-link">자세히 보기 →</a>
+      </div>
+
+      <div class="case-card" data-category="유통/물류">
+        <div class="case-tag">유통/물류</div>
+        <div class="case-logo-wrap">
+          <span class="case-logo-text">CJ대한통운</span>
+        </div>
+        <h3 class="case-company">CJ대한통운</h3>
+        <p class="case-desc">물류 IT 시스템 통합 모니터링 구축으로 배송 서비스 안정성 강화 및 운영 효율 50% 개선</p>
+        <a href="#" class="case-link">자세히 보기 →</a>
+      </div>
+
+      <div class="case-card" data-category="IT서비스">
+        <div class="case-tag">IT서비스</div>
+        <div class="case-logo-wrap">
+          <span class="case-logo-text">LG CNS</span>
+        </div>
+        <h3 class="case-company">LG CNS</h3>
+        <p class="case-desc">MSP 환경의 다중 고객사 통합 운영 관리 체계 수립으로 서비스 수준 협약(SLA) 준수율 100% 달성</p>
+        <a href="#" class="case-link">자세히 보기 →</a>
+      </div>
+
+      <div class="case-card" data-category="공공">
+        <div class="case-tag">공공</div>
+        <div class="case-logo-wrap">
+          <span class="case-logo-text">국민건강보험공단</span>
+        </div>
+        <h3 class="case-company">국민건강보험공단</h3>
+        <p class="case-desc">공공 IT 서비스 운영 자동화로 야간 장애 대응 무인화 실현, 인건비 절감 및 24/7 안정 운영 구현</p>
+        <a href="#" class="case-link">자세히 보기 →</a>
+      </div>
+
+      <div class="case-card" data-category="유통/물류">
+        <div class="case-tag">유통/물류</div>
+        <div class="case-logo-wrap">
+          <span class="case-logo-text">롯데쇼핑</span>
+        </div>
+        <h3 class="case-company">롯데쇼핑</h3>
+        <p class="case-desc">전국 매장 IoT 디바이스 및 POS 시스템 통합 모니터링 구축으로 고객 서비스 중단 사고 90% 감소</p>
+        <a href="#" class="case-link">자세히 보기 →</a>
+      </div>
+
+      <div class="case-card" data-category="제조">
+        <div class="case-tag">제조</div>
+        <div class="case-logo-wrap">
+          <span class="case-logo-text">현대자동차</span>
+        </div>
+        <h3 class="case-company">현대자동차</h3>
+        <p class="case-desc">스마트팩토리 IoT 통합 관리 플랫폼 구축으로 생산 라인 가동률 향상 및 설비 이상 탐지 자동화</p>
+        <a href="#" class="case-link">자세히 보기 →</a>
+      </div>
+
+    </div><!-- /cases-grid -->
+  </div>
+</div>
+
+<!-- ═══════════════════ FAQ ═══════════════════ -->
+<div class="section-wrap" id="faq" style="background: var(--navy2);">
+  <div class="section-inner">
+    <div style="text-align:center; margin-bottom: 16px;">
+      <p class="section-label">FAQ</p>
+      <h2 class="section-title">자주 묻는 질문</h2>
+    </div>
+    <div class="faq-container">
+      <div class="faq-item">
+        <button class="faq-question">
+          Polestar는 어떤 솔루션인가요?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Polestar는 IT 인프라와 서비스를 통합 모니터링하고 운영을 자동화하는 AI 기반 IT 운영 관리 플랫폼입니다. 모니터링, ITSM, AIOps, 자동화를 하나의 플랫폼에서 제공하여 IT 운영의 효율과 안정성을 동시에 높입니다.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          기존 솔루션과의 차별점은 무엇인가요?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Polestar는 분산된 여러 도구를 하나의 통합 플랫폼으로 대체합니다. AI 기반 이상 탐지, 자동화된 보고서 생성, 자연어 질의(Ask Lucida) 기능을 통해 기존 솔루션 대비 운영 효율을 획기적으로 향상시킵니다.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          어떤 IT 환경을 지원하나요?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          온프레미스, 클라우드(AWS, Azure, GCP), 하이브리드 환경 모두를 지원합니다. 서버, 네트워크, 스토리지, 애플리케이션, 데이터베이스, IoT 디바이스까지 광범위한 IT 자원을 통합 관리할 수 있습니다.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          기존 시스템과 연동이 가능한가요?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          네, 가능합니다. Polestar는 표준 API와 다양한 커넥터를 통해 기존 레거시 시스템, ERP, CMDB 등과 유연하게 연동됩니다. 별도의 대규모 인프라 교체 없이도 점진적으로 도입할 수 있습니다.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          AI 기능은 어떻게 활용되나요?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          AI는 실시간 이상 탐지, 장애 원인 자동 분석, 보고서 자동 생성, 자연어 기반 질의응답(Ask Lucida) 등에 활용됩니다. 운영 데이터를 학습하여 점점 더 정교한 예측과 자동화를 제공합니다.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ CTA ═══════════════════ -->
+<div id="cta" style="background: var(--navy); padding: 120px 48px;">
+  <div class="cta-inner">
+    <div>
+      <p class="section-label">Get Started</p>
+      <h2 class="cta-title">지금 바로 Polestar를<br>경험해보세요</h2>
+      <p class="cta-desc">전문 컨설턴트가 귀사의 IT 환경에 맞는 최적의 운영 전략을 제안해드립니다.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="mailto:info@nkia.co.kr" class="btn-primary" style="font-size:16px; padding:18px 40px;">무료 데모 신청 →</a>
+      <a href="tel:0212345678" class="btn-secondary" style="font-size:16px; padding:18px 40px;">전화 상담</a>
+      <p class="cta-contact">TEL. 02-1234-5678 | info@nkia.co.kr</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="header-logo" style="margin-bottom:16px; display:inline-flex;">
+          <div class="logo-icon">N</div>
+          <div class="logo-text">nkia<span>.</span></div>
+        </a>
+        <p>AI 기반 통합 IT 운영 관리 플랫폼 Polestar로 운영 효율과 서비스 안정성을 동시에 실현하세요.</p>
+      </div>
+      <div class="footer-col">
+        <h5>솔루션</h5>
+        <ul>
+          <li><a href="#">통합 모니터링</a></li>
+          <li><a href="#">IT 서비스 관리</a></li>
+          <li><a href="#">IT 자동화</a></li>
+          <li><a href="#">시각화 솔루션</a></li>
+          <li><a href="#">IoT 플랫폼</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>AI 솔루션</h5>
+        <ul>
+          <li><a href="#">AIOps</a></li>
+          <li><a href="#">Ask Lucida</a></li>
+          <li><a href="#">이상 탐지</a></li>
+          <li><a href="#">AI Writing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>회사</h5>
+        <ul>
+          <li><a href="#">회사 소개</a></li>
+          <li><a href="#">사례 연구</a></li>
+          <li><a href="#">미디어</a></li>
+          <li><a href="#">채용</a></li>
+          <li><a href="#">문의</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 Nkia Co., Ltd. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">개인정보처리방침</a>
+        <a href="#">이용약관</a>
+        <a href="#">쿠키 정책</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Header scroll effect
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Hero animations
+  const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  heroTl
+    .to('.hero-badge',   { opacity: 1, y: 0, duration: 0.7, delay: 0.3 })
+    .to('.hero-title',   { opacity: 1, y: 0, duration: 0.8 }, '-=0.4')
+    .to('.hero-sub',     { opacity: 1, y: 0, duration: 0.7 }, '-=0.5')
+    .to('.hero-desc',    { opacity: 1, y: 0, duration: 0.6 }, '-=0.5')
+    .to('.hero-buttons', { opacity: 1, y: 0, duration: 0.6 }, '-=0.4');
+
+  // Feature items scroll in
+  gsap.utils.toArray('.feature-item').forEach((el, i) => {
+    gsap.to(el, {
+      opacity: 1, x: 0, duration: 0.6, delay: i * 0.1,
+      scrollTrigger: { trigger: el, start: 'top 85%' }
+    });
+  });
+
+  // AI cards
+  gsap.utils.toArray('.ai-card').forEach((el, i) => {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 0.6, delay: i * 0.15,
+      scrollTrigger: { trigger: el, start: 'top 85%' }
+    });
+  });
+
+  // Capability cards
+  gsap.utils.toArray('.cap-card').forEach((el, i) => {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 0.5, delay: i * 0.1,
+      scrollTrigger: { trigger: el, start: 'top 88%' }
+    });
+  });
+
+  // Stat items
+  gsap.utils.toArray('.stat-item').forEach((el, i) => {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 0.5, delay: i * 0.1,
+      scrollTrigger: { trigger: el, start: 'top 85%' }
+    });
+  });
+
+  // Nav dropdown → cases filter
+  document.querySelectorAll('[data-case-filter]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const filter = link.dataset.caseFilter;
+      // activate tab
+      document.querySelectorAll('.cases-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.filter === filter);
+      });
+      // filter cards
+      document.querySelectorAll('.case-card').forEach(card => {
+        card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+      });
+    });
+  });
+
+  // Cases filter tabs
+  document.querySelectorAll('.cases-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.cases-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+      document.querySelectorAll('.case-card').forEach(card => {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Cases cards scroll animation
+  gsap.utils.toArray('.case-card').forEach((el, i) => {
+    gsap.from(el, {
+      opacity: 0, y: 30, duration: 0.5, delay: (i % 3) * 0.1,
+      scrollTrigger: { trigger: el, start: 'top 88%' }
+    });
+  });
+
+  // FAQ items
+  gsap.utils.toArray('.faq-item').forEach((el, i) => {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 0.5, delay: i * 0.08,
+      scrollTrigger: { trigger: el, start: 'top 88%' }
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Platform visual parallax
+  gsap.to('#platform-visual', {
+    y: -30,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '#platform',
+      start: 'top bottom',
+      end: 'bottom top',
+      scrub: true
+    }
+  });
+</script>
+
+</body>
+</html>

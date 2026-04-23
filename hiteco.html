@@ -1,0 +1,3245 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, minimum-scale=1, user-scalable=no">
+	<meta name="format-detection" content="telephone=no">
+
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="엔키아 Nkia | Polestar">
+	<meta property="og:description" content="AI 기반 IT 운영관리의 새로운 기준">
+	<meta property="og:site_name" content="엔키아 Nkia">
+	<meta property="og:url" content="https://nkia.co.kr/">
+	<meta property="og:image" content="/@resource/images/ogimg.jpg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<link rel="icon" href="/@resource/images/favicon.ico" sizes="any">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+	<title>엔키아 Nkia | 통합 IT 운영 관리 플랫폼 Polestar</title>
+	
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+	<link rel="stylesheet" href="/@resource/css/hiteco.css">
+	<link rel="stylesheet" href="/@resource/css/hiteco_dev.css">
+	<script src="/@resource/js/lib/jquery-3.2.1.min.js"></script>
+	<script src="/@resource/js/hiteco.js"></script>
+
+
+<style>
+/* floating scroll-top */
+.float-top {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 50px;
+  height: 50px;
+  z-index: 999;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+.float-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+.float-top svg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 50px; height: 50px;
+  transform: rotate(-90deg);
+}
+.float-top .track {
+  fill: none;
+  stroke: rgba(0,0,0,0.1);
+  stroke-width: 2;
+}
+.float-top .progress {
+  fill: none;
+  stroke: #2E6DFF;
+  stroke-width: 2;
+  stroke-dasharray: 157.08;
+  stroke-dashoffset: 157.08;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+.float-top .inner {
+  position: absolute;
+  top: 0; left: 0;
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.float-top:hover .inner { background: #f0f4ff; }
+.float-top .inner svg {
+  position: static;
+  width: 16px; height: 16px;
+  transform: none;
+}
+
+.floating-apply-btn {
+  background: #1D1F20;
+  border: none;
+  border-radius: 32px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 16px 28px;
+  transition: background 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+.floating-apply-btn:hover {
+  background: #000000;
+  transform: scale(1.04);
+}
+
+/* ══ NKIA Scroll Intro — 구형+스크롤 애니메이션 ══ */
+.nkia-scroll-intro { position: relative; background: #fff; }
+.nkia-scroll-intro .motion { position: relative; width: 100%; height: 100vh; overflow: hidden; background: #fff; }
+.nkia-scroll-intro .group { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 780px; height: 780px; }
+.nkia-scroll-intro .stroke { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nkia-scroll-intro .percentage { stroke-dasharray: 2482; stroke-dashoffset: 2482; transform-origin: 50% 50%; transform: rotate(-90deg); }
+.nkia-scroll-intro .img-box { position: absolute; top: 50%; left: 50%; width: 580px; height: 580px; transform: translate(-50%,-50%); }
+.ni-sphere { width: 100%; height: 100%; display: block; }
+.nkia-scroll-intro .title-wrap { position: absolute !important; inset: 0; padding: 0 !important; }
+.nkia-scroll-intro .title-wrap p { position: absolute; margin: 0; transform: translate(-50%,-50%); font-size: 20px !important; font-weight: 700 !important; line-height: 1; }
+.nkia-scroll-intro .title-wrap p span { display: inline-block; padding: 12px 18px; border-radius: 50px; color: #1D1F20; background: #FFFFFF; transition: background 0.4s, color 0.4s; font-family: 'Pretendard Variable', Pretendard, sans-serif; font-weight: 600; font-size: 20px !important; }
+.nkia-scroll-intro .title-wrap p:nth-child(1) { left: 50%;    top: 2.7%;   }
+.nkia-scroll-intro .title-wrap p:nth-child(2) { left: 94.97%; top: 35.38%; }
+.nkia-scroll-intro .title-wrap p:nth-child(3) { left: 77.82%; top: 88.27%; }
+.nkia-scroll-intro .title-wrap p:nth-child(4) { left: 22.18%; top: 88.27%; }
+.nkia-scroll-intro .title-wrap p:nth-child(5) { left: 5.03%;  top: 35.38%; }
+.nkia-scroll-intro .motion > .text-wrap { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 90%; max-width: 1100px; text-align: center; }
+.nkia-scroll-intro .motion > .text-wrap .heading { font-size: 48px; font-weight: 700; line-height: 1.6; word-break: keep-all; font-family: 'Pretendard Variable', Pretendard, sans-serif; }
+.nkia-scroll-intro .motion > .text-wrap .text { font-size: 0; display: inline; }
+.nkia-scroll-intro .motion > .text-wrap .word { display: inline-block; color: rgba(0,0,0,0.2); }
+.nkia-scroll-intro .motion > .text-wrap .word-point { color: rgba(46,109,255,0.2); }
+.nkia-scroll-intro .motion > .text-wrap .accent { display: inline; }
+.nkia-scroll-intro .motion > .text-wrap .accent > span { color: #2E6DFF; font-weight: 700; }
+.nkia-scroll-intro .circle_bg { position: absolute; inset: 0; background: #0A0A0C; clip-path: circle(0% at 50% 50%); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.nkia-scroll-intro .circle_bg .text-wrap { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 90%; max-width: 900px; text-align: center; color: #fff; }
+.nkia-scroll-intro .circle_bg .heading { font-size: 52px; font-weight: 800; line-height: 1.4; }
+.nkia-scroll-intro .circle_bg .accent > span { color: var(--point-green); display: block; margin-bottom: 20px; font-size: inherit; }
+.nkia-scroll-intro .circle_bg .text { color: rgba(255,255,255,0.6); font-size: 22px; font-weight: 400; display: block; }
+.nkia-scroll-intro .circle_bg .scene_2 { opacity: 0; top: 0; left: 0; transform: none; width: 100%; max-width: 100%; height: 100%; text-align: left; }
+.nkia-scroll-intro .circle_bg .scene_1 { top: 0; left: 0; transform: none; width: 100%; max-width: 100%; height: 100%; text-align: left; }
+/* scene_2 — 5 Card Horizontal Layout */
+.s2-brand { width: 100%; height: 100%; box-sizing: border-box; padding: 6vw; display: flex; flex-direction: column; justify-content: center; position: relative; }
+.s2-brand .s2-ni-head { display: flex; align-items: flex-start; justify-content: flex-start; gap: 40px; margin-bottom: 120px; }
+.s2-brand .s2-ni-head-title { flex: 0 0 auto; }
+.s2-brand .s2-ni-head-title h2 { font-size: 52px; font-weight: 700; line-height: 1.2; color: #ffffff; font-family: 'Pretendard Variable', Pretendard, sans-serif; word-break: keep-all; margin: 0; }
+.s2-brand .s2-ni-head-desc { flex: 0 1 auto; text-align: left; }
+.s2-brand .s2-ni-head-desc p { font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.6); font-family: 'Pretendard Variable', Pretendard, sans-serif; margin: 0; }
+.s2-brand .s2-ni-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.s2-brand .s2-ni-card { background: #0A0A0C; border-radius: 16px; overflow: hidden; }
+.s2-brand .s2-ni-card-ill { width: 100%; aspect-ratio: 1/1; background: #141415; display: flex; align-items: center; justify-content: center; }
+.s2-brand .s2-ni-card-ill canvas { width: 100%; height: 100%; display: block; }
+.s2-brand .s2-ni-card-body { padding: 24px 24px 28px; background: #000000; }
+.s2-brand .s2-ni-card-body h3 { font-size: 20px; font-weight: 700; color: #ffffff; margin: 0 0 12px; font-family: 'Pretendard Variable', Pretendard, sans-serif; }
+.s2-brand .s2-ni-card-body p { font-size: 16px; line-height: 1.75; color: #E9EBEC; margin: 0; font-family: 'Pretendard Variable', Pretendard, sans-serif; word-break: keep-all; }
+@media (max-width: 1240px) { .s2-brand { padding: 4vw; } .s2-brand .s2-ni-head-title h2 { font-size: 38px; } .s2-brand .s2-ni-cards { gap: 12px; } .s2-brand .s2-ni-card-body { padding: 18px 18px 22px; } }
+@media (max-width: 969px) { .s2-brand .s2-ni-head { flex-direction: column; gap: 16px; margin-bottom: 32px; } .s2-brand .s2-ni-head-title { flex: none; } .s2-brand .s2-ni-head-title h2 { font-size: 28px; } .s2-brand .s2-ni-cards { grid-template-columns: 1fr; gap: 16px; max-width: 480px; margin: 0 auto; } }
+.nkia-scroll-intro .circle { position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,0.08); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.nkia-scroll-intro .circle_1 { width: 300px; height: 300px; }
+.nkia-scroll-intro .circle_2 { width: 520px; height: 520px; }
+.nkia-scroll-intro .circle_3 { width: 740px; height: 740px; }
+@media (max-width: 1240px) {
+  .nkia-scroll-intro .group { width: 560px; height: 560px; }
+  .nkia-scroll-intro .img-box { width: 300px; height: 300px; }
+  .nkia-scroll-intro .motion > .text-wrap .heading { font-size: 30px; }
+  .nkia-scroll-intro .circle_bg .heading { font-size: 38px; }
+}
+@media (max-width: 767px) {
+  .nkia-scroll-intro .group { width: 320px; height: 320px; }
+  .nkia-scroll-intro .img-box { width: 170px; height: 170px; }
+  .nkia-scroll-intro .title-wrap p { font-size: 11px !important; }
+  .nkia-scroll-intro .title-wrap p span { padding: 4px 8px; }
+  .nkia-scroll-intro .motion > .text-wrap .heading { font-size: 16px; }
+  .nkia-scroll-intro .circle_bg .heading { font-size: 24px; }
+  .nkia-scroll-intro .circle_bg .text { font-size: 15px; }
+}
+
+
+/* ══ NKIA Main Intro (card layout) ══ */
+/* nkia-main-intro — card layout */
+.nkia-main-intro { background: #F5F5F3; padding: 120px 0; }
+.nkia-main-intro .ni-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 40px; margin-bottom: 56px;
+}
+.nkia-main-intro .ni-head-title { flex: 0 0 52%; }
+.nkia-main-intro .ni-head-title h2 {
+  font-size: 52px; font-weight: 700; line-height: 1.2; color: #1D1F20;
+  font-family: 'Pretendard Variable', Pretendard, sans-serif; word-break: keep-all;
+}
+.nkia-main-intro .ni-head-desc { flex: 1; padding-top: 6px; }
+.nkia-main-intro .ni-head-desc p {
+  font-size: 16px; line-height: 1.75; color: #666;
+  font-family: 'Pretendard Variable', Pretendard, sans-serif;
+}
+.nkia-main-intro .ni-cards {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px;
+}
+.nkia-main-intro .ni-card { background: #fff; border-radius: 16px; overflow: hidden; }
+.nkia-main-intro .ni-card-ill {
+  width: 100%; aspect-ratio: 4/3; background: #EBEBEA;
+  display: flex; align-items: center; justify-content: center;
+}
+.nkia-main-intro .ni-card-ill canvas { width: 100%; height: 100%; display: block; }
+.nkia-main-intro .ni-card-body { padding: 28px 32px 36px; background: #EBEBEA; }
+.nkia-main-intro .ni-card-body h3 {
+  font-size: 18px; font-weight: 700; color: #1D1F20; margin-bottom: 12px;
+  font-family: 'Pretendard Variable', Pretendard, sans-serif;
+}
+.nkia-main-intro .ni-card-body p {
+  font-size: 14px; line-height: 1.75; color: #888; margin-bottom: 24px;
+  font-family: 'Pretendard Variable', Pretendard, sans-serif;
+}
+.nkia-main-intro .ni-card-body a {
+  font-size: 14px; font-weight: 600; color: #1D1F20;
+  text-decoration: underline; text-underline-offset: 3px;
+  font-family: 'Pretendard Variable', Pretendard, sans-serif;
+}
+@media (max-width: 1240px) {
+  .nkia-main-intro { padding: 80px 0; }
+  .nkia-main-intro .ni-head-title h2 { font-size: 38px; }
+}
+@media (max-width: 767px) {
+  .nkia-main-intro { padding: 60px 0; }
+  .nkia-main-intro .ni-head { flex-direction: column; gap: 16px; }
+  .nkia-main-intro .ni-head-title { flex: none; }
+  .nkia-main-intro .ni-head-title h2 { font-size: 28px; }
+  .nkia-main-intro .ni-cards { grid-template-columns: 1fr; gap: 16px; }
+}
+
+</style>
+</head>
+<body><body>
+
+	<div id="wrap" class="wrap">
+		<div id="container" class="container container-main">
+			<header id="header" class="header">
+	<div class="inner is-full">
+		<div class="header-left">
+			<h1 class="logo-wrap">
+				<a href="/" class="logo pack-center bg-mask"><img class="logo-img" src="/@resource/images/@common/nkia-logo.png" alt="Nkia"></a>
+			</h1>
+		</div>
+
+		<nav id="nav" class="nav">
+		<ul class="gnb-list" data-lenis-prevent>
+
+		<!-- 회사 소개 -->
+		<li>
+			<a href="/intro" class="depth-1">
+				<span>회사 소개</span>
+			</a>
+			<ul class="depth-2">
+				<li><a href="/intro"><span>소개</span></a></li>
+				<li><a href="/ci"><span>CI</span></a></li>
+				<li><a href="/contact"><span>Contact us</span></a></li>
+			</ul>
+		</li>
+
+		<!-- 서비스 소개 -->
+		<li>
+			<a href="/service" class="depth-1">
+				<span>서비스 소개</span>
+			</a>
+			<ul class="depth-2 mega-menu">
+				<li class="mega-col">
+					<a href="/service/ai" class="mega-col-title"><span>AI 솔루션</span></a>
+					<ul class="mega-col-items">
+						<li><a href="/service/ai"><b>AIOps</b><span>AI 기반 IT 운영 지능화</span></a></li>
+					</ul>
+				</li>
+				<li class="mega-col">
+					<a href="/service/itsm" class="mega-col-title"><span>IT 운영 관리</span></a>
+					<ul class="mega-col-items">
+						<li><a href="/service/itsm/sms"><b>SMS</b><span>서버 관리</span></a></li>
+						<li><a href="/service/itsm/nms"><b>NMS</b><span>네트워크 관리</span></a></li>
+						<li><a href="/service/itsm/apm"><b>APM</b><span>애플리케이션 관리</span></a></li>
+						<li><a href="/service/itsm/dpm"><b>DPM</b><span>데이터베이스 관리</span></a></li>
+						<li><a href="/service/itsm/kcm"><b>KCM</b><span>클라우드 관리</span></a></li>
+						<li><a href="/service/itsm/lms"><b>LMS</b><span>통합 로그 관리</span></a></li>
+						<li><a href="/service/itsm/doms"><b>DOMS</b><span>상면 관리</span></a></li>
+					</ul>
+				</li>
+				<li class="mega-col">
+					<a href="/service/itservice" class="mega-col-title"><span>IT 서비스 관리</span></a>
+					<ul class="mega-col-items">
+						<li><a href="/service/itservice/itsm"><b>ITSM</b><span>IT 서비스 운영 관리</span></a></li>
+						<li><a href="/service/itservice/itam"><b>ITAM</b><span>IT 자산관리</span></a></li>
+						<li><a href="/service/itservice/sop"><b>표준운영절차</b><span>운영 프로세스 표준화</span></a></li>
+						<li><a href="/service/itservice/pm"><b>예방점검체계</b><span>장애 사전 예방 관리</span></a></li>
+					</ul>
+				</li>
+				<li class="mega-col">
+					<a href="/service/automation" class="mega-col-title"><span>IT 운영 자동화</span></a>
+					<ul class="mega-col-items">
+						<li><a href="/service/automation"><b>AUTOMATION</b><span>운영 자동화</span></a></li>
+					</ul>
+				</li>
+				<li class="mega-col">
+					<a href="/service/visual" class="mega-col-title"><span>시각화 솔루션</span></a>
+					<ul class="mega-col-items">
+						<li><a href="/service/visual"><b>DASHBOARD</b><span>통합 대시보드</span></a></li>
+					</ul>
+				</li>
+				<li class="mega-col">
+					<a href="/service/iot" class="mega-col-title"><span>IoT 플랫폼</span></a>
+					<ul class="mega-col-items">
+						<li><a href="/service/iot"><b>WSS</b><span>와이어로프 안전 관리</span></a></li>
+					</ul>
+				</li>
+			</ul>
+		</li>
+
+		<!-- 고객 사례 -->
+		<li>
+			<a href="/cases" class="depth-1">
+				<span>고객 사례</span>
+			</a>
+			<ul class="depth-2"></ul>
+		</li>
+
+		<!-- 미디어 센터 -->
+		<li>
+			<a href="/news" class="depth-1">
+				<span>미디어 센터</span>
+			</a>
+			<ul class="depth-2">
+				<li><a href="/news"><span>NEWS</span></a></li>
+				<li><a href="/library"><span>Library</span></a></li>
+				<li><a href="/blog"><span>Blog</span></a></li>
+				<li><a href="/faq"><span>FAQ</span></a></li>
+			</ul>
+		</li>
+
+		<!-- 인재 채용 -->
+		<li>
+			<a href="/talent" class="depth-1">
+				<span>인재 채용</span>
+			</a>
+			<ul class="depth-2">
+				<li><a href="/talent"><span>채용안내</span></a></li>
+				<li><a href="/recruit"><span>채용공고</span></a></li>
+			</ul>
+		</li>
+
+	</ul>
+
+
+	<div class="video-wrap round-10">
+		<video autoplay muted loop playsinline>
+			<source src="/@resource/videos/hiteco_nav.mp4" type="video/mp4">
+		</video>
+	</div>
+
+	<div class="nav-bg"></div>
+</nav>
+
+		<div class="header-right">
+			<div class="button-area util-wrap">
+
+				<a href="/contact" class="btn inquiry xsmall line-b">
+					<span>도입 문의</span>
+					<i class="ico mask-outlink output"></i>
+				</a>
+
+				<button type="button" class="btn menu">
+					<i class="ico mask-menu"></i>
+				</button>
+			</div>
+		</div>
+	</div>
+</header>
+
+<button type="button" class="float-top" id="floatTop" aria-label="맨 위로">
+  <svg viewBox="0 0 50 50">
+    <circle class="track" cx="25" cy="25" r="24"></circle>
+    <circle class="progress" cx="25" cy="25" r="24"></circle>
+  </svg>
+  <span class="inner">
+    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 12V4M4 8l4-4 4 4" stroke="#1D1F20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </span>
+</button>
+
+			<!-- Commtent () => [Page Main] 메인 페이지 -->
+			<main id="content" class="content main">
+
+				<section class="section intro">
+					<h2 class="blind">엔키아 Nkia</h2>
+					<div class="gutter is-full">
+						<div class="max-1752 is-full">
+							<div class="intro-area">
+								<div class="intro-wrap">
+									<div class="title-wrap tit-frist">
+										<div class="img-wrap split-box">
+											<img src="/@resource/images/main/intro01.svg"
+												 alt="HiTECO GROUP">
+										</div>
+									</div>
+									<div class="video-group">
+										<div class="video-area">
+											<div class="video-wrap cover">
+												<video autoplay muted loop playsinline 
+												class="video">
+													<source src="/@resource/videos/kv-intro-h.mp4" type="video/mp4">
+												</video>
+												<div class="video-bg"></div>
+											</div>
+										</div>
+									</div>
+									<div class="title-wrap tit-end">
+										<div class="img-wrap split-box">
+											<img src="/@resource/images/main/intro02.svg" 
+												alt="HiTECO GROUP">
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="img-area">
+								<div class="img-wrap split-box">
+									<img src="/@resource/images/main/nkia-logo-bw.png" alt="" style="width: 50%; height: auto;">
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+				<!-- // [Main - Section Intro End] 섹션 Intro 종료 -->
+	
+				<div class="drawing-group w-full">
+					<section class="section drawing draw-01 spaces-short">
+						<div class="box-area">
+							<div class="machine-wrap box-wrap">
+								<div class="gutter">
+									<div class="max-1752">
+										<div class="title-wrap" style="padding-top:400px; text-align:left;"> 
+											<h2 class="title fs-68-32 lh125">
+												<span class="split">
+													<span>빠르게 변화하는 비즈니스 환경,</span>
+												</span>
+												<span class="split">
+													<span>혁신을 설계하고 미래를 최적화합니다.</span>
+												</span>
+											</h2>
+										</div>
+
+										<div class="canvas-wrap">
+											<video id="machine-01-video" autoplay muted loop playsinline>
+												<source src="/@resource/videos/main_video2.mp4" type="video/mp4">
+											</video>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="cont-wrap box-wrap">
+								<div class="img-wrap cover">
+									<img src="/@resource/images/main/space.png"
+										 alt="HiTECO GROUP SOLUTIONS">
+								</div>
+
+								<div class="gutter">
+									<div class="max-1752">
+										<div class="title-area pack-down justify-between" style="padding-top:400px;">
+											<div class="title-wrap pack-down gap-16">
+												<h2 class="title fs-68-32 fc-white fw700 lh125">
+													<span class="split">
+														<img src="/@resource/images/main/polestar10-logo-white.svg" alt="Polestar10" style="height:68px; width:auto; display:block;">
+													</span>
+												</h2>
+												<p class="text split fc-n200 fw400" style="font-size:24px; color:#FFFFFF;">
+													복잡한 IT 운영, 더 이상 어렵지 않습니다. <br>
+													AI 기반으로 완성하는 통합 IT 운영의 새로운 기준
+												</p>
+											</div>
+											<a href="/intro" class="btn more more-w">
+												<span>제품 자세히 보기</span>
+												<i class="ico mask-chevRight motions"></i>
+											</a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+
+					<!-- ══ NKIA Scroll Intro ══ -->
+					<section class="section nkia-scroll-intro">
+						<div class="motion">
+							<div class="group">
+								<div class="stroke">
+									<svg viewBox="0 0 835 835" width="100%" height="100%">
+										<circle cx="417.5" cy="417.5" r="395" fill="none" stroke="#ddd" stroke-width="2" stroke-dasharray="6"></circle>
+										<circle cx="417.5" cy="417.5" r="395" fill="none" stroke="#1D1F20" stroke-width="2" class="percentage"></circle>
+									</svg>
+								</div>
+								<div class="img-box">
+									<canvas class="ni-sphere"></canvas>
+								</div>
+								<div class="title-wrap">
+									<p><span>AIOps</span></p>
+									<p><span>Monitoring</span></p>
+									<p><span>ITSM</span></p>
+									<p><span>ITAM</span></p>
+									<p><span>Automation</span></p>
+								</div>
+							</div>
+							<div class="circle_bg">
+								<div class="text-wrap scene_1">
+									<h3 class="heading">
+										<span class="accent"><span>IT 운영을 스마트하게</span></span>
+										<span class="text">AI 기반 통합 플랫폼으로 모든 IT 운영을 하나로</span>
+									</h3>
+								</div>
+								<div class="text-wrap scene_2">
+									<div class="s2-brand">
+										<div class="s2-ni-head">
+											<div class="s2-ni-head-title">
+												<h2>IT 운영의 모든 단계를<br>하나의 플랫폼으로</h2>
+											</div>
+											<div class="s2-ni-head-desc">
+												<p>AI 기반 통합 플랫폼 Polestar10으로 복잡한 IT 운영을 단순하게.<br>모니터링부터 자동화, AIOps까지 하나로 완성합니다.</p>
+											</div>
+										</div>
+										<div class="s2-ni-cards">
+											<div class="s2-ni-card">
+												<div class="s2-ni-card-ill"><canvas class="s2-rings-canvas"></canvas></div>
+												<div class="s2-ni-card-body">
+													<h3>모니터링</h3>
+													<p>IT 인프라 전체를 실시간으로 감시하고, 장애 발생 전 선제적으로 대응합니다.</p>
+												</div>
+											</div>
+											<div class="s2-ni-card">
+												<div class="s2-ni-card-ill"><canvas class="s2-planes-canvas"></canvas></div>
+												<div class="s2-ni-card-body">
+													<h3>ITSM</h3>
+													<p>서비스 요청부터 변경 관리까지, IT 서비스를 체계적으로 관리합니다.</p>
+												</div>
+											</div>
+											<div class="s2-ni-card">
+												<div class="s2-ni-card-ill"><canvas class="s2-dotcyl-canvas"></canvas></div>
+												<div class="s2-ni-card-body">
+													<h3>AIOps</h3>
+													<p>AI로 IT 운영의 패턴을 학습하고, 반복 작업을 자동화합니다.</p>
+												</div>
+											</div>
+											<div class="s2-ni-card">
+												<div class="s2-ni-card-ill"><canvas class="s2-box-canvas"></canvas></div>
+												<div class="s2-ni-card-body">
+													<h3>AI 기반 분석</h3>
+													<p>운영 데이터를 AI로 분석해 이상 탐지와 원인 분석을 자동으로 수행합니다.</p>
+												</div>
+											</div>
+											<div class="s2-ni-card">
+												<div class="s2-ni-card-ill"><canvas class="s2-circles-canvas"></canvas></div>
+												<div class="s2-ni-card-body">
+													<h3>운영 자동화</h3>
+													<p>반복 운영 업무를 자동화하여 효율성과 대응 속도를 극대화합니다.</p>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+
+					<!-- ══ NKIA Main Intro ══ -->
+					<section class="section nkia-main-intro">
+						<div class="gutter">
+							<div class="max-1752">
+								<div class="ni-head">
+									<div class="ni-head-title">
+										<h2>IT 운영의 모든 단계를<br>하나의 플랫폼으로</h2>
+									</div>
+									<div class="ni-head-desc">
+										<p>AI 기반 통합 플랫폼 Polestar10으로 복잡한 IT 운영을 단순하게.<br>모니터링부터 자동화, AIOps까지 하나로 완성합니다.</p>
+									</div>
+								</div>
+								<div class="ni-cards">
+									<div class="ni-card">
+										<div class="ni-card-ill"><canvas class="ni-canvas-1"></canvas></div>
+										<div class="ni-card-body">
+											<h3>모니터링</h3>
+											<p>IT 인프라 전체를 실시간으로 감시하고, 장애 발생 전 선제적으로 대응합니다.</p>
+	
+										</div>
+									</div>
+									<div class="ni-card">
+										<div class="ni-card-ill"><canvas class="ni-canvas-2"></canvas></div>
+										<div class="ni-card-body">
+											<h3>ITSM</h3>
+											<p>서비스 요청부터 변경 관리까지, IT 서비스를 체계적으로 관리합니다.</p>
+	
+										</div>
+									</div>
+									<div class="ni-card">
+										<div class="ni-card-ill"><canvas class="ni-canvas-3"></canvas></div>
+										<div class="ni-card-body">
+											<h3>AIOps</h3>
+											<p>AI로 IT 운영의 패턴을 학습하고, 반복 작업을 자동화합니다.</p>
+	
+										</div>
+									</div>
+									<div class="ni-card">
+										<div class="ni-card-ill"><canvas class="ni-canvas-4"></canvas></div>
+										<div class="ni-card-body">
+											<h3>AI 기반 분석</h3>
+											<p>운영 데이터를 AI로 분석해 이상 탐지와 원인 분석을 자동으로 수행합니다.</p>
+	
+										</div>
+									</div>
+									<div class="ni-card">
+										<div class="ni-card-ill"><canvas class="ni-canvas-5"></canvas></div>
+										<div class="ni-card-body">
+											<h3>운영 자동화</h3>
+											<p>반복 운영 업무를 자동화하여 효율성과 대응 속도를 극대화합니다.</p>
+	
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+
+					<section class="section drawing draw-02 spacer-short">
+						<div class="box-area">
+							<div class="machine-wrap box-wrap">
+								<div class="gutter">
+									<div class="max-1752">
+										<div class="title-wrap"> 
+											<h2 class="title fs-68-32 lh125">
+												<span class="split">
+													<span>모니터링부터 자동화, </span>
+												</span>
+												<span class="split">
+													<span>AIOps까지 하나로 통합합니다.</span>
+												</span>
+											</h2>
+										</div>
+										<div class="canvas-wrap">
+											<canvas id="machine-02"></canvas>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="cont-wrap box-wrap">
+								<div class="img-wrap cover">
+									<img src="/@resource/images/main/main-02.jpg"
+										alt="HiTECO GROUP PRODUCTS">
+								</div>
+
+								<div class="gutter">
+									<div class="max-1752">
+										<div class="title-area pack-down justify-between">
+											<div class="title-wrap pack-down gap-24">
+												<h2 class="title fs-68-32 fc-white fw700 lh125">
+													<span class="split">
+														<span>NKIA </span>
+													</span>
+													<span class="split">
+														<span>AI SOLUTIONS</span>
+													</span>
+												</h2>
+												<p class="text split fs-20-16 fc-n200 fw400">
+														우리는 AI로 IT 운영의 새로운 <br class="only-mo">
+														가능성을 열어가는 기술 그룹입니다. <br>
+														이상 탐지부터 자동 보고서 작성까지 <br class="only-mo">
+														AI가 모든 것을 처리합니다.
+												</p>
+											</div>
+											<a href="/intro" class="btn more-w">
+												<span>AI SOLUTIONS OVERVIEW</span>
+												<i class="ico mask-chevRight motions"></i>
+											</a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+				</div>
+
+
+				<div class="ours-group w-full">
+					<section class="section ours ours-01 spacer">
+						<div class="sect-content">
+							<div class="title-wrap pack-center ta-c">
+								<h2 class="title fs-68-32 lh125">
+									<span class="split">
+										<span>전문성과 혁신으로</span>
+									</span>
+									<span class="split">
+										<span>함께 성장하는</span>
+									</span>
+									<span class="split">
+										<span>엔키아의 솔루션입니다.</span>
+									</span>
+								</h2>
+							</div>
+						</div>
+					</section>
+
+					<section class="section ours ours-02 spacer-short">
+						<div class="tabs-group pack-down">
+							<div id="swiperOurs" class="tabs-header swiper swiper-ours" data-gsap="fade-up">
+								<ul class="tabs swiper-wrapper">
+									<li class="swiper-slide current">
+											<a href="#tab01" class="icon-wrap">
+											<i class="ico mapal tr-base"></i>
+										</a>
+									</li>
+									<li class="swiper-slide">
+										<a href="#tab02" class="icon-wrap">
+											<i class="ico hiteco tr-base"></i>
+											<span class="text fs-16-14 fw400 fc-grayblue">
+												통합 모니터링
+											</span>
+										</a>
+									</li>
+									<li class="swiper-slide">
+										<a  href="#tab03" class="icon-wrap">
+											<i class="ico tams tr-base"></i>
+											<span class="text fs-16-14 fw400 fc-grayblue">
+												IT 서비스 관리
+											</span>
+										</a>
+									</li>
+									<li class="swiper-slide">
+										<a  href="#tab04" class="icon-wrap">
+											<i class="ico nlt tr-base"></i>
+											<span class="text fs-16-14 fw400 fc-grayblue">
+												AIOps
+											</span>
+										</a>
+									</li>
+								</ul>
+
+								<div class="button-area swipers">
+									<button type="button" class="btn swiper-prev">
+										<i class="ico"></i>
+									</button>
+									<button type="button" class="btn swiper-next">
+										<i class="ico"></i>
+									</button>
+								</div>
+							</div>
+
+							<div class="tabs-body" data-gsap="fade-up">
+								<div id="tab01" class="tab-content active split-box">
+									<div class="rolling-area">
+										<a href="javascript:void(0);" class="rolling-wrap">
+											<div class="rolling-list">
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab01-01.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab01-02.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab01-03.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab01-04.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab01-01.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab01-02.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab01-03.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab01-04.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+											</div>
+										</a>
+									</div>
+								</div>
+
+								<div id="tab02" class="tab-content split-box">
+									<div class="rolling-area">
+										<a href="javascript:void(0);" class="rolling-wrap">
+											<div class="rolling-list">
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab02-01.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab02-02.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab02-03.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab02-04.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab02-01.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab02-02.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab02-03.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab02-04.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+											</div>
+										</a>
+									</div>
+								</div>
+
+								<div id="tab03" class="tab-content split-box">
+									<div class="rolling-area">
+										<a href="javascript:void(0);" class="rolling-wrap">
+											<div class="rolling-list">
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab03-01.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab03-02.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab03-03.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab03-04.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab03-01.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab03-02.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab03-03.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab03-04.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+											</div>
+										</a>
+									</div>
+								</div>
+
+								<div id="tab04" class="tab-content split-box">
+									<div class="rolling-area">
+										<a href="javascript:void(0);" class="rolling-wrap">
+											<div class="rolling-list">
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab04-01.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab04-02.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab04-03.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab04-04.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab04-01.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab04-02.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab04-03.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+												<div class="img-wrap">
+													<img src="/@resource/images/main/tab04-04.jpg"
+														alt="MAPAL HiTECO">
+												</div>
+											</div>
+										</a>
+									</div>
+								</div>
+
+								<div class="gutter">
+									<div class="max-1452">
+										<div class="text-wrap ta-c" data-gsap="fade-up">
+											<p class="text fw400 fc-n800 fs-20-16">
+												<span>
+													IT 모니터링 기술과 AI 혁신으로 <br class="only-mo">
+													디지털 운영의 미래를 선도합니다. <br>
+													20년의 기술력과 현장 노하우를 결합해, <br class="only-mo">
+													고객 IT 환경에 새로운 운영 가치를 제공합니다.
+												</span>
+											</p>
+										</div>
+									</div>
+								</div>
+
+								<div id="circle" class="ours-cursor pack-center">
+									<i class="ico mask-arrow-lg bg-white"></i>
+								</div>
+							</div>
+
+						</div>
+					</section>
+				</div>
+				<!-- // [Main - Section Our Group End] 섹션 Our Group 종료  -->
+
+				<div class="future-group w-full spacer">
+					<section class="section future future-01 pins">
+						<div class="box-area h-full">
+							<div class="box-wrap gutter is-full">
+								<div class="title-wrap pack-down gap-40-24">
+									<h2 class="title fs-68-32 lh125" data-gsap="fade-up">
+										<spsn>
+											AI 혁신으로 스마트 <br>
+											IT 운영의 미래를 만듭니다.
+										</spsn>
+									</h2>
+									
+								</div>
+							</div>
+							<div class="box-wrap img-wrap cover">
+								<img src="/@resource/images/main/main-03.jpg"
+									 alt="기술 혁신으로 스마트 제조의 미래를 만듭니다.">
+							</div>
+						</div>
+					</section>
+					<!-- // Section Future 01 -->
+
+					<section class="section future future-02 pins">
+						<div class="box-area h-full">
+							<div class="box-wrap gutter is-full pack-center">
+								<div class="title-wrap pack-down gap-40-24 ta-c">
+									<h2 class="title fs-32-20" data-gsap="fade-up">
+										<strong> One Platform. Total IT Operations </strong>
+									</h2>
+									<p class="text fs-20-14 fw400 fc-n600" data-gsap="fade-up">
+										<span>
+											모니터링, ITSM, 자동화, AIOps를 하나의 플랫폼으로 통합합니다. <br>
+											모든 IT 인프라를 실시간으로 모니터링하고 <br>
+											AI 기반 이상 탐지로 장애를 사전에 예방하여 <br>
+											서비스 안정성과 운영 효율을 동시에 확보합니다.
+										</span>
+									</p>
+								</div>
+							</div>
+							<div class="box-wrap img-wrap cover">
+								<img src="/@resource/images/main/main-04.jpg" alt="글로벌 기술 집약">
+							</div>
+						</div>
+					</section>
+					<!-- // Section Future 02 -->
+
+					<section class="section future future-03 pins">
+						<div class="box-area h-full">
+							<div class="box-wrap gutter is-full pack-center">
+								<div class="title-wrap pack-down gap-40-24 ta-c">
+									<h2 class="title fs-32-20" data-gsap="fade-up">
+										<strong> AI-Powered Operations </strong>
+									</h2>
+									<p class="text fs-20-14 fw400 fc-n600" data-gsap="fade-up">
+										<span>
+											실시간 성능 분석과 자동화 워크플로우로 <br>
+											반복적인 운영 업무를 획기적으로 줄입니다. <br>
+											AI가 장애 원인을 자동 분석하고 보고서까지 작성하여 <br>
+											대응 속도와 운영 효율을 동시에 높입니다.
+										</span>
+									</p>
+								</div>
+							</div>
+							<div class="box-wrap img-wrap cover">
+								<img src="/@resource/images/main/main-05.jpg" alt="정밀공정·생산">
+							</div>
+						</div>
+					</section>
+					<!-- // Section Future 03 -->
+
+					<section class="section future future-04">
+						<div class="box-area is-full">
+							<div class="box-wrap gutter is-full pack-center">
+								<div class="title-wrap pack-down gap-40-24 ta-c">
+									<h2 class="title fs-48-24 lh125 ta-c" data-gsap="fade-up">
+										<strong>
+											AI로 진화한 통합 플랫폼으로 <br>
+											운영 효율과 <br>
+											<span class="fc-point">서비스 안정성</span>을 <br>
+											동시에 혁신합니다.
+										</strong>
+									</h2>
+								</div>
+							</div>
+						</div>
+					</section>
+					<!-- // Section Future 04 -->
+				</div>
+				<!-- // [Main - Section Future End] 섹션 Future 종료  -->
+
+				<div class="smarter-group w-full">
+					<section class="section smarter smart-01">
+						<div class="sect-wrap pack-down">
+							<div class="sect-header spacer-updown">
+								<div class="gutter">
+									<div class="max-1452">
+										<div class="title-wrap">
+											<h2 class="title fc-white fs-68-32 lh125">
+												<span class="split">
+													<span>
+														세계를 잇는 IT 기술 <br class="only-mo">
+														혁신으로
+													</span>
+												</span>
+												<span class="split">
+													<span>
+														디지털 경쟁력을 <br class="only-mo">
+														강화합니다.
+													</span>
+												</span>
+											</h2>
+										</div>
+									</div>
+								</div>
+							</div>
+							
+							<div class="sect-content">
+								<div class="pin-wrap">
+
+									<div class="img-wrap cover">
+										<img src="/@resource/images/main/main-06.jpg"
+											 alt="세계를 잇는 기술 협력으로 글로벌 경쟁력을 강화합니다.">
+										<div class="bg-dim"></div>
+									</div>
+
+									<div class="box-wrap">
+										<div class="title-wrap pin-cont">
+											<h3 class="title fs-48-20 fc-white lh125 ta-c">
+												<strong>
+													Connecting IT operations <br>
+													everywhere for a smarter <br>
+													tomorrow.
+												</strong>
+											</h3>
+										</div>
+
+										<div class="corp-wrap pin-cont">
+											<div class="svg-wrap">
+												
+											</div>
+											<div class="gutter-pc pack-down">
+												<div class="title-box">
+													<h4 class="title fs-48-20 fc-white lh125">
+														<strong>
+															Global Network <br class="only-mo"> 
+															for Total <br>
+															IT Operations <br class="only-mo">
+															Solutions
+														</strong>
+													</h4>
+												</div>
+												<div class="global-box">
+													<dl>
+														<dt>
+															<span>본사 / 해외 Sales 법인</span>
+														</dt>
+														<dd>
+															<span>
+																MAPAL HiTECO Co., Ltd. <br>
+																In Siheung-si, Korea
+															</span>
+														</dd>
+														<dd>
+															<span>
+																MAPAL HiTECO Vietnam Co., Ltd. <br>
+																In Ha Noi, Vietnam
+															</span>
+														</dd>
+													</dl>
+													<dl>
+														<dt>
+															<span>해외 TMS 법인</span>
+														</dt>
+														<dd>
+															<span>
+																HiTECO USA, Inc. <br>
+																In Georgia, USA
+															</span>
+														</dd>
+														<dd>
+															<span>
+																JSPARK, S. de R.L. de C.V. <br>
+																In Monterrey, Mexico
+															</span>
+														</dd>
+														<dd>
+															<span>
+																A-HiTECO, Inc. <br>
+																In Alabama, USA
+															</span>
+														</dd>
+														<dd>
+															<span>
+																HiTECO SLOVAKIA s.r.o. <br>
+																In Zilina, Slovakia
+															</span>
+														</dd>
+														<dd>
+															<span>
+																HiTECO TMS India PVT., Ltd. <br>
+																In Chennai, India
+															</span>
+														</dd>
+														<dd>
+															<span>
+																HiTECO TMS China Co., Ltd. <br>
+																In Beijing, China
+															</span>
+														</dd>
+														<dd>
+															<span>
+																MAPAL HITECO TMS DO BRASIL LTDA <br>
+																In Piracicaba, Brazil
+															</span>
+														</dd>
+													</dl>
+												</div>
+											</div>
+										</div>
+
+										<div class="text-area pack-down gap-84 pin-cont">
+											<div class="text-wrap pack-down gap-48-24 ta-c">
+												<h4 class="title fc-white fs-48-20 lh125">
+													<strong>
+														Built Over Time, <br>
+														Driven by Innovation
+													</strong>
+												</h4>
+												<p class="text fc-white fs-24-14 fw400 lh140">
+													<span>
+														엔키아는 공공, 금융, 민간 전 산업에 <br class="only-mo">
+														아우르는 <br class="only-pc">
+														통합 IT 운영 플랫폼을 <br class="only-mo">
+														통해 최고의 기술력과 서비스를 제공합니다.
+													</span>
+												</p>
+												<p class="text fc-white fs-24-14 fw400">
+													<span>
+														우리는 IT 운영의 중심에 <br class="only-mo">
+														사람을 둡니다. <br>
+														AI 기반 자동화로 운영 효율을 <br class="only-mo">
+														극대화한다고 믿습니다. <br>
+														지속 가능한 IT 혁신으로 <br class="only-mo">
+														더 나은 디지털 환경을 만들어 갑니다.
+													</span>
+												</p>
+											</div>
+
+											<div class="button-wrap center">
+												<a href="/history" class="btn more">
+													<span>ABOUT NKIA</span>
+													<i class="ico chev-right-w ico-24 motions"></i>
+												</a>
+											</div>
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</section> 
+					<!-- // Section Smarter 01 -->
+					<section class="section smarter smart-02">
+						<div class="sect-wrap pack-down">
+							<div class="sect-header spacer-updown">
+								<div class="gutter">
+									<div class="max-1452">
+										<div class="title-wrap">
+											<h2 class="title fc-white fs-68-32 lh125">
+												<span class="split">
+													<span>
+														데이터와 AI가 <br class="only-mo"> 
+														공존하는 
+													</span>
+												</span>
+												<span class="split"> 
+													<span>
+														지능형 IT 운영 가치를 <br class="only-mo"> 
+														실현합니다.
+													</span>
+												</span>
+											</h2>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="sect-content">
+								<div class="pin-wrap">
+
+									<div class="img-wrap cover">
+										<img src="/@resource/images/main/main-07.jpg"
+											 alt="세계를 잇는 기술 협력으로 글로벌 경쟁력을 강화합니다.">
+										<div class="bg-dim"></div>
+									</div>
+
+									<div class="box-wrap">
+										<div class="title-wrap">
+											<p class="labels fw400 fc-white">
+												<span>IT OPERATIONS</span>
+											</p>
+											<h3 class="title fs-48-20 fc-white lh125 ta-c">
+												<strong>
+													지속 가능한 IT 운영을 이끄는 <br>
+													스마트 AIOps 플랫폼 <br class="only-mo">
+													기업입니다.
+												</strong>
+											</h3>
+										</div>
+
+										<div class="text-area">
+											<div class="gutter">
+												<div class="max-1752">
+													<div class="text-wrap text-box01 pack-down gap-40-24">
+														<h3 class="title fs-48-20 fc-white lh125 ta-l">
+															<strong>
+																Balanced IT for a <br>
+																Better Operation
+															</strong>
+														</h3>
+														<a href="/esg" class="btn more-w">
+															<span>POLESTAR 살펴보기</span>
+															<i class="ico mask-chevRight motions"></i>
+														</a>
+													</div>
+													<div class="text-wrap text-box02 pack-down gap-84-40">
+														<dl class="pack-down gap-24-16 txt-01">
+															<dt class="fs-32-16 fc-white lh125">
+																<strong>Unified Monitoring</strong>
+															</dt>
+															<dd class="fs-24-14 fw400 fc-white lh140">
+																<span>
+																	우리는 전 세계에서 자연과 산업의 사람을 둡니다. <br>
+																	작은 변화 하나가 지구의 미래를 바꿀 수 있다고 믿습니다. <br>
+																	지속 가능한 기술과 혁신을 통해 더 좋은 세상을 만듭니다.
+																</span>
+															</dd>
+														</dl>
+														<dl class="pack-down gap-24-16 txt-02">
+															<dt class="fs-32-16 fc-white lh125">
+																<strong>IT Service Management</strong>
+															</dt>
+															<dd class="fs-24-14 fw400 fc-white lh140">
+																<span>
+																	엔키아는 IT 서비스 운영의 중심에 사람을 둡니다. <br>장애 접수부터 처리까지 통합 워크플로우로 운영 효율을 높이고 <br>
+																				신뢰할 수 있는 IT 서비스 생태계를 만들어갑니다.
+																</span>
+															</dd>
+														</dl>
+														<dl class="pack-down gap-24-16 txt-03">
+															<dt class="fs-32-16 fc-white lh125">
+																<strong>AIOps &amp; Automation</strong>
+															</dt>
+															<dd class="fs-24-14 fw400 fc-white lh140">
+																<span>
+																	AI 기반 이상 탐지와 자동화로 반복 운영 업무를 획기적으로 줄입니다. <br>
+																				Ask Lucida로 즉각적인 원인 분석과 대응이 가능하며 <br>
+																				AI Writing으로 보고서 작성까지 자동화합니다.
+																</span>
+															</dd>
+														</dl>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</section> 
+					<!-- // Section Smarter 02 -->
+				</div>
+				<!-- // [Main - Section Smarter End] 섹션 Smarter 종료  -->
+
+				<section class="section utility">
+					<ul class="grid-wrap col-3">
+						<li class="active">
+							<a href="/recruit" class="items utility tr-base">
+								<div class="title-wrap pack-down">
+									<h2 class="title fs-48-24" data-gsap="fade-up">
+										<strong>인재채용</strong>
+									</h2>
+									<p class="text fs-20-16 fw400" data-gsap="fade-up">
+										<span>
+											하이테코는 기술과 열정으로 <br>
+											미래를 함께 만들어갈 인재를 기다립니다.
+										</span>
+									</p>
+								</div>
+								<div class="icon-wrap"  data-gsap="fade-up">
+									<i class="ico mask-arrow-md motions"></i>
+								</div>
+							</a>
+						</li>
+						<li>
+							<a href="/contact" class="items utility tr-base">
+								<div class="title-wrap pack-down">
+									<h2 class="title fs-48-24" data-gsap="fade-up">
+										<strong>Contact Us</strong>
+									</h2>
+									<p class="text fs-20-16 fw400" data-gsap="fade-up">
+										<span>
+											궁금한 내용이 있으시다면 <br>
+											HiTECO GROUP 을 찾아 주세요.
+										</span>
+									</p>
+								</div>
+								<div class="icon-wrap" data-gsap="fade-up">
+									<i class="ico mask-arrow-md motions"></i>
+								</div>
+							</a>
+						</li>
+						<li>
+							<a href="/news" class="items utility tr-base">
+								<div class="title-wrap pack-down">
+									<h2 class="title fs-48-24" data-gsap="fade-up">
+										<strong>NEWS</strong>
+									</h2>
+									<p class="text fs-20-16 fw400" data-gsap="fade-up">
+										<span>
+											HiTECO GROUP의<br>
+											최신 소식과 업데이트를 전합니다
+										</span>
+									</p>
+								</div>
+								<div class="icon-wrap" data-gsap="fade-up">
+									<i class="ico mask-arrow-md motions"></i>
+								</div>
+							</a>
+						</li>
+					</ul>
+				</section>
+				<!-- // [Main - Section Utility End] 섹션 Utility 종료  -->
+			</main>
+			<!-- // Commtent () => [Page Main End] 메인 페이지 종료 -->
+
+			<footer id="footer" class="footer">
+	<div class="inner">
+		<div class="max-1752 foot-group">
+			<div class="foot-header">
+				<div class="logo img-wrap">
+					<img src="/@resource/images/main/nkia-logo.png" alt="NKIA" style="width: 50%; height: auto;">
+				</div>
+			</div>
+			<div class="foot-content pack-basic items-stretch mo-col">
+	<div class="nav-wrap">
+			<ul class="pack-basic">
+
+			<!-- 회사 소개 -->
+			<li class="pack-down gap-24">
+				<a href="/intro" class="depth-1">
+					<span>회사 소개</span>
+				</a>
+				<ul class="pack-down depth-2">
+					<li><a href="/intro"><span>소개</span></a></li>
+					<li><a href="/ci"><span>CI</span></a></li>
+					<li><a href="/contact"><span>Contact us</span></a></li>
+				</ul>
+			</li>
+
+			<!-- 서비스 소개 -->
+			<li class="pack-down gap-24">
+				<a href="/service" class="depth-1">
+					<span>서비스 소개</span>
+				</a>
+				<ul class="pack-down depth-2">
+					<li><a href="/service/ai"><span>AI 솔루션</span></a></li>
+					<li><a href="/service/itsm"><span>IT 운영관리</span></a></li>
+					<li><a href="/service/itservice"><span>IT 서비스 관리</span></a></li>
+					<li><a href="/service/automation"><span>IT 운영자동화</span></a></li>
+					<li><a href="/service/visual"><span>시각화 솔루션</span></a></li>
+					<li><a href="/service/iot"><span>IoT 플랫폼</span></a></li>
+				</ul>
+			</li>
+
+			<!-- 고객 사례 -->
+			<li class="pack-down gap-24">
+				<a href="/cases" class="depth-1">
+					<span>고객 사례</span>
+				</a>
+				<ul class="pack-down depth-2"></ul>
+			</li>
+
+			<!-- 미디어 센터 -->
+			<li class="pack-down gap-24">
+				<a href="/news" class="depth-1">
+					<span>미디어 센터</span>
+				</a>
+				<ul class="pack-down depth-2">
+					<li><a href="/news"><span>NEWS</span></a></li>
+					<li><a href="/library"><span>Library</span></a></li>
+					<li><a href="/blog"><span>Blog</span></a></li>
+					<li><a href="/faq"><span>FAQ</span></a></li>
+				</ul>
+			</li>
+
+			<!-- 인재 채용 -->
+			<li class="pack-down gap-24">
+				<a href="/talent" class="depth-1">
+					<span>인재 채용</span>
+				</a>
+				<ul class="pack-down depth-2">
+					<li><a href="/talent"><span>채용안내</span></a></li>
+					<li><a href="/recruit"><span>채용공고</span></a></li>
+				</ul>
+			</li>
+
+		</ul>
+	</div>
+
+	<div class="info-wrap pack-basic justify-end">
+					<div class="box-wrap pack-down">
+						<ul class="pack-down gap-8">
+							<li>
+								<a href="/recruit">
+									<span>인재채용</span>
+								</a>
+							</li>
+							<li>
+								<a href="/privacy">
+									<span>개인정보처리방침</span>
+								</a>
+							</li>
+							<li>
+								<a href="/library/list/1?t=2">
+									<span>카달로그</span>
+								</a>
+							</li>
+							
+						</ul>
+						
+						<address>
+							<span>경기도 성남시 분당구 대왕판교로 660 유스페이스1 B동 10층</span>
+							<span>TEL. 02-2057-8724</span>
+							<span>FAX. 02-2057-8725</span>
+							<span>e-mail. <span style="text-transform: none;">marketing@nkia.co.kr</span></span>
+						</address>
+
+						<div class="family-wrap">
+							<button type="button" class="btn family uppercase">
+								<span>Family site</span>
+							</button>
+							<ul class="pack-down">
+								<li>
+									<a href="https://nkia.co.kr/" target="_blank">
+										<span>NLT</span>
+									</a>
+								</li>
+								<li>
+									<a href="https://nkia.co.kr/" target="_blank">
+										<span>MAPAL HiTECO</span>
+									</a>
+								</li>
+							</ul>
+						</div>
+
+						<div class="award-wrap">
+							<div class="img-wrap">
+								<img src="/@resource/images/esg/esg-icon.png" alt="ecovadis">
+							</div>
+						</div>
+
+					</div>
+				</div>
+
+	<p class="copy">
+		<span>©Nkia Co., Ltd.</span>
+	</p>
+</div>
+		</div>
+	</div>
+</footer>		</div>
+	</div>
+
+	<script src="/@resource/js/lib/swiper-bundle.min.js"></script>
+
+	<script src="/@resource/js/lib/gsap.min.js"></script>
+	<script src="/@resource/js/lib/ScrollTrigger.min.js"></script>
+	<script src="/@resource/js/lib/lenis.min.js"></script>
+
+
+	<script>
+
+		/* Comment () => [Local isCurrent] 로컬에서만 isCurrent 사용 */
+		isLayoutPath(function(){
+			isCurrent(0);
+		});
+
+		/* Comment () => [GSAP Device Check] 디바이스 체크 */
+		function byDevice({ tablet, mobile, desktop }) {
+			const $body = $('body');
+
+			if ($body.hasClass('is-mobile')) return mobile;
+			if ($body.hasClass('is-tablet')) return tablet;
+
+			return desktop;
+		}
+
+		
+		/* Comment () => [Script Start] 스크립트 시작 */
+		$(function(){
+			/* [Script - Page Load Common] 스크립트 - Page Load Common(로드 시 공통) */
+			$('body').removeClass('loaded'); // 있다면 초기화 후
+			$('body').addClass('loaded'); 	 // 초기화 이후 로드
+
+			scrollResetWithLenis(); 		 // 스크롤 리셋
+			isTab(); 						 // 탭
+
+
+			/* () => {Page Load Common - GSAP}  */
+			let mm; 		// 미디어 매치 변수
+			fadeUpGsap(); 	// GSAP Fade Up
+
+
+			/* Comment () => [GSAP Motion Common] GSAP 모션 실행을 위한 로드 */
+			$(document).ready(function(){
+				/* [Library - Ready Common] 라이브러리 - Ready Common */
+				/* () => {Ready Common - GSAP} GSAP (라이브러리 실행) */
+				gsap.registerPlugin(ScrollTrigger);	// 실행
+				ScrollTrigger.config({
+					limitCallbacks: true,
+					ignoreMobileResize: true,
+				});
+				mm = gsap.matchMedia(); 			// 미디어 매치
+
+				/* () => {Ready Common - Leins Scroll} Leins Scroll Smooth(전역 변수) */
+				window.lenis.stop(); // 스크롤 막기
+
+				
+				/* () => {Section Intro Scripts} 섹션 인트로 - 스크립트 */
+				const intro 	= $('.section.intro'); 			// 인트로
+				const introTit 	= intro.find('.title-wrap .img-wrap img');
+
+				const itImgWrap = intro.find('.img-area .img-wrap').get(0); 		// 이미지 영역
+				const itImg 	= intro.find('.img-area .img-wrap img'); 	// 이미지
+
+				const itVodArea	= intro.find('.video-group'); 	// 비디오 영역
+				const itVodWrap	= intro.find('.video-wrap'); 	// 비디오 영역
+				const itVod		= intro.find('.video'); 		// 비디오
+				const itVodBG	= intro.find('.video-bg'); 		// 비디오 딤드
+
+				/* [GSAP - Motions] 모션 */
+				const tl = gsap.timeline({ defaults: {ease: "expo.inOut", } });
+				if(introTit.length){
+					gsap.set(introTit, {yPercent: 105, autoAlpha: 0,})
+					tl.to	(introTit, {
+						yPercent: 0, autoAlpha: 1,
+						duration: 1.25,
+					});
+				}
+
+				let widthChange = byDevice({
+					mobile:  80,
+					tablet:  160,
+					desktop: 210,
+				});
+				let marginChange = byDevice({
+					mobile:  "0 2px",
+					tablet:  "0 6px",
+					desktop: "0 10px",
+				});
+				if(itVodArea.length){
+					tl.fromTo(itVodArea,{
+						width: 0, margin: 0
+					},{
+						width: () => widthChange,
+						margin: () => marginChange,
+						duration: 1.25,
+					}, "< 1.25");
+				}
+				if(itVodWrap.length){
+					tl.fromTo(itVodWrap,{
+						width: 0,
+					},{
+						width: () => widthChange,
+						duration: 1.25,
+					},"<");
+				}
+				if(itVodWrap.length){
+					tl.to(itVodWrap,{
+						width: "100vw",
+						height: "100dvh",
+						duration: 1.8,
+					}, "< 1.25");
+				}
+				if(itVodArea.length){
+					tl.to(itVodArea,{
+						width: "100vw",
+						duration: 1.8,
+					},"<");
+				}
+				if(itImg.length){
+					tl.fromTo(itImg,{
+						yPercent: 105,
+						autoAlpha: 0,
+					},{
+						yPercent: 0,
+						autoAlpha: 1,
+						duration: 2.4,
+						ease: "power4.out",
+						onStart: () => {
+							setTimeout( () => {
+								// 헤더효과
+								headerGsap();
+
+								if(window.lenis){
+									// Lenis Lib 안전 하게 실행
+									window.lenis.stop();
+									window.lenis.start();
+								}
+							}, 150);
+						}
+					},">");
+
+					tl.fromTo(itVod,{
+						scale: 1.2,
+					},{
+						scale: 1,
+						duration: 15,
+						ease: 'power4.out',
+					},">");
+				} else {
+					// img-area 없을 때 헤더 직접 초기화
+					tl.add(() => {
+						setTimeout(() => {
+							headerGsap();
+							if(window.lenis){
+								window.lenis.stop();
+								window.lenis.start();
+							}
+						}, 150);
+					}, ">");
+				}
+
+				gsap.set(itVodWrap, { yPercent: 0 })
+				gsap.to	(itVodWrap, { // Video Wrap Fixed Effect
+					scrollTrigger: {
+						trigger: intro,
+						start: 'top top',
+						scrub: true,
+						invalidateOnRefresh: true,
+						//markers: true,
+					},
+					yPercent: -50,
+					duration: 1
+				});
+
+				if(itImgWrap){
+					gsap.to	(itImgWrap, { // Img yPercent 이후 실행 → Img Wrap Transform
+						scrollTrigger: {
+							trigger: intro,
+							start: 'top top',
+							end: 'bottom top',
+							scrub: true,
+							invalidateOnRefresh: true,
+							//markers: true,
+						},
+						y: () => -1 * (intro.outerHeight() / 0.9),
+						ease: 'none',
+						duration: 1.4,
+					});
+				}
+
+
+				/* () => {Motions - Section Drawing} 모션 - Drawing */
+				setTimeout( () => {
+					const $header = document.getElementById('header');
+					if(!$header) return; // 없으면 리턴
+
+					ScrollTrigger.create({
+						trigger: document.querySelector('.drawing-group'),
+						start: 'top top',
+						once: false,
+						onEnter: () => {
+							$header.classList.add('header-main');
+						},
+						onLeaveBack: () => {
+							$header.classList.remove('header-main');
+						},
+						//markers: true,
+					});	
+				}, 150);
+
+
+				function canvasGsap({ items, frames, src }) {
+					const canvas = document.getElementById(items);
+					if (!canvas || canvas.tagName !== 'CANVAS') {
+						return { playOnce(){}, reset(){}, hasPlayed(){ return false; }, scrub(){} };
+					}
+					const ctx = canvas.getContext("2d");
+
+					const images = [];
+					const seq = { frame: 0 };
+					let hasPlayed = false;
+
+					const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+					const getFrame = i => `${src}_${String(i).padStart(4, "0")}.webp`;
+
+					for (let i = 0; i < frames; i++) {
+						const img = new Image();
+						img.src = getFrame(i);
+						images.push(img);
+					}
+
+					function resize() {
+						const size = window.innerHeight;
+						canvas.width = size;
+						canvas.height = size;
+						// canvas.style.width = `${size}px`;
+						// canvas.style.height = `${size}px`;
+						ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+						draw();
+					}
+
+					function draw() {
+						const img = images[seq.frame];
+						if (!img) return;
+						ctx.clearRect(0, 0, canvas.width, canvas.height);
+						ctx.drawImage(img, 0, 0, canvas.width / dpr, canvas.height / dpr);
+					}
+
+					window.addEventListener("resize", resize);
+					window.addEventListener("orientationchange", resize);
+					images[0].onload = resize;
+
+					const playTL = gsap.timeline({
+						paused: true,
+						onUpdate: draw,
+						onStart: () => {
+							window.lenis?.scrollTo(window.lenis.scroll, { immediate: true });
+							window.lenis?.stop();
+						},
+						onComplete: () => {
+							window.lenis?.scrollTo(window.lenis.scroll, { immediate: true });
+							window.lenis?.start();
+						}
+					});
+
+					playTL.to(seq, {
+						frame: frames - 1,
+						duration: 1.75,
+						ease: "none",
+						snap: "frame"
+					});
+
+					return {
+						hasPlayed: () => hasPlayed,
+						playOnce() {
+							if (hasPlayed) return;
+							hasPlayed = true;
+							playTL.restart();
+						},
+						scrub(progress) {
+							seq.frame = Math.round(progress * (frames - 1));
+							draw();
+						},
+						reset() {
+							hasPlayed = false;
+							seq.frame = 0;
+							draw();
+						}
+					};
+				}
+
+				/* ══ NKIA Main Intro — Card Canvas Illustrations ══ */
+				/* ══ nkia-scroll-intro: 구형+스크롤 GSAP 애니메이션 ══ */
+				(function() {
+					const niSec = document.querySelector('.nkia-scroll-intro');
+					if (!niSec) return;
+					const niMotion  = niSec.querySelector('.motion');
+					const niGroup   = niSec.querySelector('.group');
+					const niRing    = niSec.querySelector('.img-box');
+					const niPct     = niSec.querySelector('.percentage');
+					const niTitle   = niSec.querySelectorAll('.title-wrap span');
+					const niArrows  = niSec.querySelectorAll('.arrow-wrap .arrow');
+					const niHd      = niSec.querySelector('.motion > .text-wrap');
+					const niStroke  = niSec.querySelector('.stroke');
+					const niText    = niHd ? niHd.querySelectorAll('.text') : [];
+					const niAccent  = niHd ? niHd.querySelector('.accent span') : null;
+					const niCirBg   = niSec.querySelector('.circle_bg');
+
+					// Globe wireframe
+					(function() {
+						var sCanvas = niSec.querySelector('.ni-sphere');
+						if (!sCanvas) return;
+						var dpr = window.devicePixelRatio || 1;
+						var cssSize = sCanvas.parentElement.offsetWidth || 580;
+						var sz = Math.round(cssSize * dpr);
+						sCanvas.width = sz; sCanvas.height = sz;
+						sCanvas.style.width = '100%'; sCanvas.style.height = '100%';
+						var sCtx = sCanvas.getContext('2d');
+						sCtx.scale(dpr, dpr);
+						var sR = cssSize * 0.46, focal = cssSize * 3.2;
+						var rotY = 0, rotX = 0.08, SEGS = 120;
+						function proj(x,y,z,cX,sX,cY,sY) {
+							var nx=x*cY+z*sY, nz=-x*sY+z*cY; x=nx; z=nz;
+							var ny=y*cX-z*sX, nnz=y*sX+z*cX; y=ny; z=nnz;
+							var s=focal/(focal+z); return [cssSize/2+x*s, cssSize/2-y*s, z];
+						}
+						function drawLine(pts3d,cX,sX,cY,sY) {
+							var prev=null;
+							for (var i=0;i<pts3d.length;i++) {
+								var p=pts3d[i], pt=proj(p[0],p[1],p[2],cX,sX,cY,sY);
+								var depth=(pt[2]/sR+1)/2;
+								var alpha=(depth>0.5?(0.55+depth*0.45):(0.12+depth*0.55)).toFixed(2);
+								if (prev) { sCtx.beginPath(); sCtx.moveTo(prev[0],prev[1]); sCtx.lineTo(pt[0],pt[1]); sCtx.strokeStyle='rgba(29,31,32,'+alpha+')'; sCtx.stroke(); }
+								prev=pt;
+							}
+						}
+						function buildLat(deg) { var lr=deg*Math.PI/180,y0=sR*Math.sin(lr),r0=sR*Math.cos(lr),pts=[]; for (var i=0;i<=SEGS;i++){var phi=(i/SEGS)*2*Math.PI;pts.push([r0*Math.cos(phi),y0,r0*Math.sin(phi)]);} return pts; }
+						function buildLon(deg) { var lr=deg*Math.PI/180,cL=Math.cos(lr),sL=Math.sin(lr),pts=[]; for (var i=0;i<=SEGS;i++){var latR=-Math.PI/2+(i/SEGS)*Math.PI,cLat=Math.cos(latR);pts.push([sR*cLat*cL,sR*Math.sin(latR),sR*cLat*sL]);} return pts; }
+						var latLines=[],lonLines=[];
+						for (var lt=-80;lt<=80;lt+=10) latLines.push(buildLat(lt));
+						for (var ln=0;ln<360;ln+=10) lonLines.push(buildLon(ln));
+						function draw() {
+							sCtx.clearRect(0,0,cssSize,cssSize); sCtx.lineWidth=0.7;
+							var cX=Math.cos(rotX),sX=Math.sin(rotX),cY=Math.cos(rotY),sY=Math.sin(rotY);
+							for (var i=0;i<latLines.length;i++) drawLine(latLines[i],cX,sX,cY,sY);
+							for (var j=0;j<lonLines.length;j++) drawLine(lonLines[j],cX,sX,cY,sY);
+							rotY+=0.003; requestAnimationFrame(draw);
+						}
+						draw();
+					})();
+
+					// splitText
+					(function splitText() {
+						const els = niHd ? [...niHd.querySelectorAll('.text')] : [];
+						const s2 = niSec.querySelector('.scene_2 .text');
+						if (s2) els.push(s2);
+						els.forEach(function(el) {
+							const nodes = Array.from(el.childNodes);
+							let html = '';
+							nodes.forEach(function(node) {
+								if (node.nodeType === Node.TEXT_NODE) {
+									html += node.textContent.split('').map(function(c) {
+										return c===' ' ? '<span class="word">&nbsp;</span>' : '<span class="word">'+c+'</span>';
+									}).join('');
+								} else if (node.nodeName === 'BR') {
+									html += '<br class="pc">';
+								} else if (node.nodeName === 'SPAN') {
+									html += node.textContent.split('').map(function(c) {
+										return c===' ' ? '<span class="word word-point">&nbsp;</span>' : '<span class="word word-point">'+c+'</span>';
+									}).join('');
+								}
+							});
+							el.innerHTML = html;
+						});
+					})();
+
+					const isMobile = $('body').hasClass('is-mobile');
+					const isTablet = $('body').hasClass('is-tablet');
+					const isLaptop = $(window).width() <= 1240;
+					const fsize    = isMobile ? '16px' : isLaptop ? '30px' : '48px';
+
+					gsap.set(niRing,   { scale: 0.3 });
+					gsap.set(niTitle,  { autoAlpha: 0 });
+					if (niText.length) gsap.set(niText,   { autoAlpha: 0 });
+					gsap.set(niStroke, { autoAlpha: 0 });
+					if (niAccent) gsap.set(niAccent, { autoAlpha: 0, x: isMobile ? '-30%' : '-17%', color: '#000' });
+
+					const niTl = gsap.timeline({ defaults: { ease: 'power1.inOut', duration: 4 } });
+					ScrollTrigger.create({ animation: niTl, trigger: niSec, start: isMobile ? 'top center' : isTablet ? 'top 30%' : 'top top' });
+
+					const niTl2 = gsap.timeline({ defaults: { ease: 'power1.inOut', duration: 0.5 } });
+					ScrollTrigger.create({
+						trigger: niMotion, start: 'top top',
+						end: isMobile ? '+=180%' : '+=280%',
+						pin: true, pinSpacing: true, scrub: 1,
+						animation: niTl2, invalidateOnRefresh: true,
+					});
+
+					niTl2
+						.to(niRing,     { scale: 1, duration: 1, ease: 'power1.out' })
+						.to(niStroke,   { autoAlpha: 1, duration: 0.3 })
+						.to(niTitle[0], { autoAlpha: 1, duration: 0.3 })
+						.to(niTitle[1], { autoAlpha: 1, duration: 0.3 })
+						.to(niTitle[2], { autoAlpha: 1, duration: 0.3 })
+						.to(niTitle[3], { autoAlpha: 1, duration: 0.3 })
+						.to(niTitle[4], { autoAlpha: 1, duration: 0.3 })
+						.to(niPct,      { strokeDashoffset: 0, duration: 5 }, 'intro')
+						.to(niTitle[0], { background: '#1D1F20', color: '#FFFFFF' }, 'intro+=0')
+						.to(niTitle[1], { background: '#1D1F20', color: '#FFFFFF' }, 'intro+=1.0')
+						.to(niTitle[2], { background: '#1D1F20', color: '#FFFFFF' }, 'intro+=2.0')
+						.to(niTitle[3], { background: '#1D1F20', color: '#FFFFFF' }, 'intro+=3.0')
+						.to(niTitle[4], { background: '#1D1F20', color: '#FFFFFF' }, 'intro+=4.0')
+						.to(niGroup,    { autoAlpha: 0, duration: 1.5 });
+
+					if (niAccent) {
+						niTl2
+							.to(niAccent, { autoAlpha: 1, duration: 0.5 })
+							.to(niAccent, { x: 1, duration: 0.5, ease: 'power2.inOut' }, '>');
+					}
+					if (niText.length) {
+						niTl2.to(niText, { fontSize: fsize, autoAlpha: 1, duration: 2.5 }, '>-=0.5');
+						var niWords = niHd.querySelectorAll('.text .word');
+						for (var i = 0; i < niWords.length; i++) {
+							var tc = niWords[i].classList.contains('word-point') ? '#2E6DFF' : '#000';
+							niTl2.to(niWords[i], { color: tc, duration: 0.3 }, '>-=0.2');
+						}
+					}
+
+					niTl2
+						.to(niSec,   { duration: 0.3 })
+						.to(niCirBg, { clipPath: 'circle(100%)', duration: 2 })
+						.to(niSec,   { backgroundColor: '#0A0A0C', duration: 1 }, '<');
+				})();
+
+				/* ══ nkia-main-intro: 카드 캔버스 ══ */
+				(function() {
+					var niSec = document.querySelector('.nkia-main-intro');
+					if (!niSec) return;
+
+					function initCanvas(canvas) {
+						var dpr = window.devicePixelRatio || 1;
+						var W = canvas.parentElement.offsetWidth || 400;
+						var H = canvas.parentElement.offsetHeight || 300;
+						canvas.width = Math.round(W * dpr);
+						canvas.height = Math.round(H * dpr);
+						canvas.style.width = '100%';
+						canvas.style.height = '100%';
+						var ctx = canvas.getContext('2d');
+						ctx.scale(dpr, dpr);
+						return { ctx: ctx, W: W, H: H };
+					}
+
+					/* Canvas 1: Stacked rings (torus coil) */
+					(function() {
+						var c = niSec.querySelector('.ni-canvas-1');
+						if (!c) return;
+						var r = initCanvas(c), ctx = r.ctx, W = r.W, H = r.H;
+						var rotY = 0, SEGS = 80, stackCount = 14;
+						var rMaj = Math.min(W, H) * 0.3;
+						var focal = W * 3, cX = Math.cos(0.3), sX = Math.sin(0.3);
+						function proj(x, y, z, cY, sY) {
+							var nx = x*cY+z*sY, nz = -x*sY+z*cY;
+							var ny = y*cX-nz*sX, nnz = y*sX+nz*cX;
+							var s = focal/(focal+nnz);
+							return [W/2+nx*s, H/2-ny*s, nnz];
+						}
+						function frame() {
+							ctx.clearRect(0,0,W,H);
+							ctx.lineWidth = 0.8;
+							var cY = Math.cos(rotY), sY = Math.sin(rotY);
+							for (var ri = 0; ri < stackCount; ri++) {
+								var t = ri/(stackCount-1);
+								var oy = (t-0.5) * rMaj * 1.8;
+								var rf = rMaj * (1 - Math.pow((t-0.5)*1.6,2));
+								if (rf < 0) continue;
+								var prev = null;
+								for (var i = 0; i <= SEGS; i++) {
+									var a = (i/SEGS)*2*Math.PI;
+									var p = proj(rf*Math.cos(a), oy, rf*Math.sin(a), cY, sY);
+									var d = (p[2]/(rMaj*1.5)+1)/2;
+									var al = d>0.5 ? 0.45+d*0.55 : 0.08+d*0.45;
+									if (prev) {
+										ctx.beginPath(); ctx.moveTo(prev[0],prev[1]); ctx.lineTo(p[0],p[1]);
+										ctx.strokeStyle='rgba(29,31,32,'+al.toFixed(2)+')'; ctx.stroke();
+									}
+									prev = p;
+								}
+							}
+							rotY += 0.004; requestAnimationFrame(frame);
+						}
+						frame();
+					})();
+
+					/* Canvas 2: Particle sphere */
+					(function() {
+						var c = niSec.querySelector('.ni-canvas-2');
+						if (!c) return;
+						var r = initCanvas(c), ctx = r.ctx, W = r.W, H = r.H;
+						var rotY = 0, R = Math.min(W,H)*0.34;
+						var focal = W*3, cX = Math.cos(0.2), sX = Math.sin(0.2);
+						var dots = [];
+						var N = 700;
+						for (var i = 0; i < N; i++) {
+							var phi = Math.acos(1-2*(i+0.5)/N);
+							var theta = Math.PI*(1+Math.sqrt(5))*i;
+							dots.push([R*Math.sin(phi)*Math.cos(theta), R*Math.cos(phi), R*Math.sin(phi)*Math.sin(theta)]);
+						}
+						function proj(x,y,z,cY,sY) {
+							var nx=x*cY+z*sY, nz=-x*sY+z*cY;
+							var ny=y*cX-nz*sX, nnz=y*sX+nz*cX;
+							var s=focal/(focal+nnz);
+							return [W/2+nx*s, H/2-ny*s, nnz];
+						}
+						function frame() {
+							ctx.clearRect(0,0,W,H);
+							var cY=Math.cos(rotY), sY=Math.sin(rotY);
+							for (var i=0;i<dots.length;i++) {
+								var p=proj(dots[i][0],dots[i][1],dots[i][2],cY,sY);
+								var d=(p[2]/R+1)/2;
+								var al=d>0.5?0.55+d*0.45:0.05+d*0.35;
+								var sz=d>0.5?0.8+d*1.0:0.4;
+								ctx.beginPath(); ctx.arc(p[0],p[1],sz,0,Math.PI*2);
+								ctx.fillStyle='rgba(29,31,32,'+al.toFixed(2)+')'; ctx.fill();
+							}
+							rotY+=0.004; requestAnimationFrame(frame);
+						}
+						frame();
+					})();
+
+					/* Canvas 3: Wire mesh (tangled curves on sphere) */
+					(function() {
+						var c = niSec.querySelector('.ni-canvas-3');
+						if (!c) return;
+						var r = initCanvas(c), ctx = r.ctx, W = r.W, H = r.H;
+						var rotY = 0, R = Math.min(W,H)*0.3, SEGS = 90;
+						var focal = W*3, cX = Math.cos(0.2), sX = Math.sin(0.2);
+						var curves = [];
+						for (var k = 0; k < 20; k++) {
+							var pts = [], lat = (Math.random()-0.5)*Math.PI, lon = Math.random()*2*Math.PI;
+							var lv = (Math.random()-0.5)*0.035, lnv = (Math.random()-0.5)*0.07+0.025;
+							for (var s = 0; s <= SEGS; s++) {
+								lat += lv + Math.sin(lon*2.5)*0.012; lon += lnv;
+								lat = Math.max(-Math.PI/2, Math.min(Math.PI/2, lat));
+								pts.push([R*Math.cos(lat)*Math.cos(lon), R*Math.sin(lat), R*Math.cos(lat)*Math.sin(lon)]);
+							}
+							curves.push(pts);
+						}
+						function proj(x,y,z,cY,sY) {
+							var nx=x*cY+z*sY, nz=-x*sY+z*cY;
+							var ny=y*cX-nz*sX, nnz=y*sX+nz*cX;
+							var s=focal/(focal+nnz);
+							return [W/2+nx*s, H/2-ny*s, nnz];
+						}
+						function frame() {
+							ctx.clearRect(0,0,W,H); ctx.lineWidth=0.8;
+							var cY=Math.cos(rotY), sY=Math.sin(rotY);
+							for (var k=0;k<curves.length;k++) {
+								var cv=curves[k], prev=null;
+								for (var i=0;i<cv.length;i++) {
+									var p=proj(cv[i][0],cv[i][1],cv[i][2],cY,sY);
+									var d=(p[2]/R+1)/2;
+									var al=d>0.5?0.45+d*0.55:0.06+d*0.4;
+									if (prev) {
+										ctx.beginPath(); ctx.moveTo(prev[0],prev[1]); ctx.lineTo(p[0],p[1]);
+										ctx.strokeStyle='rgba(29,31,32,'+al.toFixed(2)+')'; ctx.stroke();
+									}
+									prev=p;
+								}
+							}
+							rotY+=0.004; requestAnimationFrame(frame);
+						}
+						frame();
+					})();
+
+					/* Canvas 4: Flowing particles (grid wave) */
+					(function() {
+						var c = niSec.querySelector('.ni-canvas-4');
+						if (!c) return;
+						var r = initCanvas(c), ctx = r.ctx, W = r.W, H = r.H;
+						var t = 0, COLS = 18, ROWS = 12;
+						var cw = W / COLS, ch = H / ROWS;
+						function frame() {
+							ctx.clearRect(0,0,W,H);
+							for (var row = 0; row < ROWS; row++) {
+								for (var col = 0; col < COLS; col++) {
+									var x = col * cw + cw / 2;
+									var y = row * ch + ch / 2;
+									var wave = Math.sin(t + col * 0.4 + row * 0.5) * 0.5 + 0.5;
+									var sz = 0.6 + wave * 2.2;
+									var al = 0.08 + wave * 0.55;
+									ctx.beginPath(); ctx.arc(x, y, sz, 0, Math.PI * 2);
+									ctx.fillStyle = 'rgba(29,31,32,' + al.toFixed(2) + ')'; ctx.fill();
+								}
+							}
+							t += 0.04; requestAnimationFrame(frame);
+						}
+						frame();
+					})();
+
+					/* Canvas 5: Spiral rings */
+					(function() {
+						var c = niSec.querySelector('.ni-canvas-5');
+						if (!c) return;
+						var r = initCanvas(c), ctx = r.ctx, W = r.W, H = r.H;
+						var rotY = 0, RINGS = 10, SEGS = 80;
+						var R = Math.min(W, H) * 0.28;
+						var focal = W * 3, cX = Math.cos(0.3), sX = Math.sin(0.3);
+						function proj(x, y, z, cY, sY) {
+							var nx = x * cY + z * sY, nz = -x * sY + z * cY;
+							var ny = y * cX - nz * sX, nnz = y * sX + nz * cX;
+							var s = focal / (focal + nnz);
+							return [W / 2 + nx * s, H / 2 - ny * s, nnz];
+						}
+						function frame() {
+							ctx.clearRect(0, 0, W, H); ctx.lineWidth = 0.8;
+							var cY = Math.cos(rotY), sY = Math.sin(rotY);
+							for (var ri = 0; ri < RINGS; ri++) {
+								var lat = -Math.PI / 2 + (ri / (RINGS - 1)) * Math.PI;
+								var rr = R * Math.cos(lat), yy = R * Math.sin(lat);
+								var prev = null;
+								for (var si = 0; si <= SEGS; si++) {
+									var phi = (si / SEGS) * Math.PI * 2;
+									var x = rr * Math.cos(phi), z = rr * Math.sin(phi);
+									var p = proj(x, yy, z, cY, sY);
+									var d = (p[2] / R + 1) / 2;
+									var al = d > 0.5 ? 0.4 + d * 0.5 : 0.05 + d * 0.3;
+									if (prev) {
+										ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(p[0], p[1]);
+										ctx.strokeStyle = 'rgba(29,31,32,' + al.toFixed(2) + ')'; ctx.stroke();
+									}
+									prev = p;
+								}
+							}
+							rotY += 0.005; requestAnimationFrame(frame);
+						}
+						frame();
+					})();
+				})();
+
+
+				const canvasTLs = [];
+				const drawing = gsap.utils.toArray('.section.drawing');
+				drawing.forEach( (item, idx) => {
+					const area 	= item.querySelector('.box-area');
+
+					/* [Section Drawing - Drawing-01] 첫번째 섹션 */
+					const machine 		= item.querySelector('.machine-wrap');
+					const machine_split = machine.querySelectorAll('.title-wrap .split span');
+
+					const machine_canvas = machine.querySelector('.canvas-wrap');
+					gsap.set(machine_split, { yPercent: 105, autoAlpha: 0 }); 
+					gsap.to	(machine_split, { 
+						scrollTrigger: {
+							trigger: machine,
+							start: "top top+=30%",
+							toggleActions: "play none none reverse",
+							//markers: true,
+						},
+						yPercent: 0, 
+						autoAlpha: 1,
+						duration: 1.5,
+						stagger: 0.1,
+						ease: "elastic.inOut(1,0.75)",
+					});
+
+					ScrollTrigger.create({
+						trigger: area,
+						start: 'top top',
+						end: "bottom top",
+						pin: machine,
+						pinSpacing: false,
+						invalidateOnRefresh: true,
+						anticipatePin: 0.2,
+						//markers: true,
+					});
+
+					const canvasTL = canvasGsap({
+						items: idx === 0 ? "machine-01" : "machine-02",
+						frames: 121,
+						src: idx === 0
+						? "/@resource/images/main/machine01/MA_DRILL_v3"
+						: "/@resource/images/main/machine02/EFM_D125_v4"
+					});
+					gsap.set(machine_canvas, { yPercent: 105, autoAlpha: 0 });
+					
+					let hasPlayed = false;
+					ScrollTrigger.create({
+						trigger: area,
+						start: "top top",
+						//once: true,
+						//markers: true,
+						onEnter: () => {
+							gsap.to(machine_canvas, {
+								yPercent: 0,
+								autoAlpha: 1,
+								duration: 2,
+								ease: "power4.out",
+								onStart: () => canvasTL.playOnce()
+							});
+						},
+						onLeaveBack: () => {
+							// 🔑 다시 나가면 "완전 초기화"
+							canvasTL.reset(); // ← 우리가 추가해야 할 함수
+
+							gsap.to(machine_canvas, {
+								yPercent: 105,
+								autoAlpha: 0,
+								duration: 2,
+							});
+						},
+					});
+
+					ScrollTrigger.create({
+						trigger: area,
+						start: "top top",
+						end: "top+=80% top",
+						scrub: 1,
+						invalidateOnRefresh: true,
+						onUpdate: self => {
+						if (!canvasTL.hasPlayed()) return;
+							canvasTL.scrub(self.progress);
+						}
+					});
+
+
+					/* [Section Drawing - Drawing-02] 두번째 섹션 */
+					const cont 		= item.querySelector('.cont-wrap');
+					const cont_imgWrap 	= cont.querySelector('.img-wrap');
+					const cont_img 		= cont.querySelector('.img-wrap img');
+					const cont_max 	= cont.querySelector('.max-1752');
+
+					ScrollTrigger.create({
+						trigger: area,
+						start: ()=> `+=${cont.offsetHeight}`,
+						end: () => `bottom top`,
+						pin: cont,
+						pinSpacing: false,
+						invalidateOnRefresh: true,
+						anticipatePin: 0.2,
+					});
+
+					const contTl = gsap.timeline({
+						scrollTrigger:{
+							trigger: area,
+							start: ()=> `+=${cont.offsetHeight}`,
+							end: () => `top+=65% top`,
+							invalidateOnRefresh: true,
+							scrub: 1.2,
+						}
+					});
+
+					const cont_tit = cont.querySelector('.title-area');
+					const cont_txt = cont.querySelector('.text');
+					const cont_btn = cont.querySelector('.btn.more');
+
+					gsap.set(cont_imgWrap,		{ clipPath: "inset(50% 8% 0px)"});
+					gsap.set(cont_img,	{ scale: 1.2});
+					gsap.set(cont_max, 	{ maxWidth: "78%" });
+					gsap.set(cont_tit,	{ yPercent: 50 });
+					gsap.set([cont_txt, cont_btn],{ y: 40, autoAlpha: 0 });
+					contTl.to(cont_imgWrap,{
+						clipPath: "inset(0% 0% 0px)",
+						ease: 'none',
+					})
+					.to(cont_img,{
+						scale: 1,
+						ease: 'none',
+					}, "<")
+					.to(cont_tit,{
+						yPercent: 0,
+						ease: 'none',
+					}, "<")
+					.to(cont_max,{
+						maxWidth: "95%",
+						ease: 'none',
+					}, "<");
+
+					contTl.to([cont_txt, cont_btn], {
+						y: 0,
+						autoAlpha: 1,
+						ease: "power4.out",
+					}, 0.2);
+
+
+				});
+
+
+				/* () => {Function - Section Our Group} 함수 - Our Group */
+				const ours01 = document.querySelector('.section.ours-01');
+				const ours01_cont = ours01.querySelector('.sect-content');
+				const ours01_Tit = ours01_cont.querySelectorAll('.title-wrap');
+				const ours01_Split = ours01_cont.querySelectorAll('.title .split span');
+				gsap.set(ours01_Split, { yPercent: 105, autoAlpha: 0 });
+				gsap.to	(ours01_Split,{
+					scrollTrigger:{
+						trigger: ours01_cont, 
+						start: "top top+=40%",
+						toggleActions: "play none none reverse",
+						//markers: true,
+					},
+					yPercent: 0,
+					autoAlpha: 1,
+					stagger: 0.1,
+					duration: 1.25,
+					ease: "power4.out",
+				});
+
+				gsap.to	(ours01_Tit,{
+					scrollTrigger:{
+						trigger: ours01_cont, 
+						start: "top top",
+						pin: true,
+						pinSpacing: false,
+						//markers: true,
+					},
+					ease: 'none',
+				});
+
+				const ours02 = $('.section.ours-02');
+				const tabBtn = ours02.find('.tabs a');
+				const $tabContents = ours02.find('.tab-content');
+
+				function initRolling($area, $inner) {
+					const $list  = $area.find('.rolling-list');
+					const $items = $list.children();
+
+					if ($list.data('rolling')) return;
+					$list.data('rolling', true);
+
+					$list.append($items.clone());
+
+					let width = 0;
+					$items.each(function () {
+						width += this.offsetWidth + $inner;
+					});
+
+					const tl = gsap.to($list, {
+						x: () => -width,
+						ease: 'none',
+						duration: width / 100,
+						repeat: -1,
+						paused: true
+					});
+
+					$area[0]._rolling = tl;
+				};
+				
+
+				let oursInner = byDevice({
+					mobile:  14,
+					tablet:  24,
+					desktop: 48,
+				});
+				const swiperOurs = new Swiper('#swiperOurs', {
+					slidesPerView: 1,
+					spaceBetween: 10,
+					observer: true,
+					observeParents: true,
+					breakpoints: {
+						768:{
+							slidesPerView: 4,
+							spaceBetween: 0,
+						},	
+					},
+					navigation:{
+						nextEl: '#swiperOurs .btn.swiper-next',
+						prevEl: '#swiperOurs .btn.swiper-prev',
+					},
+					on: {
+						init: function () {
+							this.emit('slideChange');
+						},
+						slideChange: function () {
+							const idx = this.realIndex; // ⭐ 핵심
+							
+							/* -------------------------
+								tab-content active 처리
+							------------------------- */
+							$tabContents.removeClass('active');
+							const $active = $tabContents.eq(idx).addClass('active');
+
+							const $gutter = $active.find('.rolling-area');
+							const $rollingArea = $active.find('.rolling-wrap');
+
+							/* -------------------------
+							GSAP 등장 모션
+							------------------------- */
+							gsap.set($active, { autoAlpha: 0 });
+							gsap.set($gutter, { yPercent: 105 });
+
+							gsap.to($active, {
+								autoAlpha: 1,
+								duration: 0.8,
+								ease: 'power2.out'
+							});
+
+							gsap.to($gutter, {
+								yPercent: 0,
+								duration: 0.8,
+								ease: 'power2.out'
+							});
+
+							/* -------------------------
+							모든 롤링 정지
+							------------------------- */
+							ours02.find('.rolling-wrap').each(function () {
+								this._rolling && this._rolling.pause();
+							});
+
+							/* -------------------------
+							⭐ 핵심: 슬라이드에서도 초기화
+							------------------------- */
+							if ($rollingArea.length) {
+								initRolling($rollingArea, oursInner);
+
+								const tl = $rollingArea[0]._rolling;
+								if (tl) {
+									tl.pause(0).play(); // 처음부터 재생
+								}
+							}
+						}
+					}
+				});
+				swiperOurs.update();
+
+				/* s2-rings-canvas: flowing particles (grid wave) */
+			(function() {
+				var c = document.querySelector('.s2-rings-canvas');
+				if (!c) return;
+				var dpr = window.devicePixelRatio || 1;
+				var size = c.parentElement.offsetWidth || 240;
+				c.width  = size * dpr;
+				c.height = size * dpr;
+				c.style.width  = size + 'px';
+				c.style.height = size + 'px';
+				var ctx = c.getContext('2d');
+				ctx.scale(dpr, dpr);
+
+				var W = size, H = size;
+				var t = 0, COLS = 18, ROWS = 14;
+				var gridW = W * 0.58, gridH = H * 0.58;
+				var offX = (W - gridW) / 2, offY = (H - gridH) / 2;
+				var cw = gridW / COLS, ch = gridH / ROWS;
+				function frame() {
+					ctx.clearRect(0, 0, W, H);
+					for (var row = 0; row < ROWS; row++) {
+						for (var col = 0; col < COLS; col++) {
+							var x = offX + col * cw + cw / 2;
+							var y = offY + row * ch + ch / 2;
+							var wave = Math.sin(t + col * 0.4 + row * 0.5) * 0.5 + 0.5;
+							var sz = 0.5 + wave * 1.6;
+							var al = 0.08 + wave * 0.55;
+							ctx.beginPath(); ctx.arc(x, y, sz, 0, Math.PI * 2);
+							ctx.fillStyle = 'rgba(255,255,255,' + al.toFixed(2) + ')'; ctx.fill();
+						}
+					}
+					t += 0.04; requestAnimationFrame(frame);
+				}
+				frame();
+			})();
+
+			/* ── s2 canvas helper ── */
+			function s2Init(sel) {
+				var c = document.querySelector(sel);
+				if (!c) return null;
+				var dpr = window.devicePixelRatio || 1;
+				var sz  = c.parentElement.offsetWidth || 240;
+				c.width  = sz * dpr; c.height = sz * dpr;
+				c.style.width = sz + 'px'; c.style.height = sz + 'px';
+				var ctx = c.getContext('2d');
+				ctx.scale(dpr, dpr);
+				return { ctx: ctx, W: sz, H: sz };
+			}
+
+			/* Mission — Stacked planes with circle hole */
+			(function() {
+				var r = s2Init('.s2-planes-canvas'); if (!r) return;
+				var ctx = r.ctx, W = r.W, H = r.H;
+				var rotY = 0, LAYERS = 10, gap = H * 0.028;
+				var hw = W * 0.26, hh = H * 0.26; // half-width, half-height of each plane
+				var circleR = W * 0.07;
+
+				function project(x, y, z) {
+					var focal = W * 3.5;
+					var cY = Math.cos(rotY), sY = Math.sin(rotY);
+					var x1 = x * cY + z * sY;
+					var z1 = -x * sY + z * cY;
+					// isometric-ish tilt
+					var y1 = y - z1 * 0.42;
+					var sc = focal / (focal + z1 + W * 0.3);
+					return [W / 2 + x1 * sc, H / 2 + y1 * sc, z1];
+				}
+
+				function drawPlane(yOff, alpha, drawCircle) {
+					var corners = [[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]];
+					ctx.beginPath();
+					var z = 0;
+					corners.forEach(function(c, i) {
+						var p = project(c[0], yOff, c[1]);
+						i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]);
+					});
+					ctx.closePath();
+					ctx.strokeStyle = 'rgba(255,255,255,' + alpha.toFixed(2) + ')';
+					ctx.lineWidth = 0.8;
+					ctx.stroke();
+
+					if (drawCircle) {
+						var SEGS = 60;
+						ctx.beginPath();
+						for (var i = 0; i <= SEGS; i++) {
+							var phi = (i / SEGS) * Math.PI * 2;
+							var p = project(Math.cos(phi) * circleR, yOff, Math.sin(phi) * circleR);
+							i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]);
+						}
+						ctx.strokeStyle = 'rgba(255,255,255,' + (alpha * 0.9).toFixed(2) + ')';
+						ctx.stroke();
+					}
+				}
+
+				function frame() {
+					ctx.clearRect(0, 0, W, H);
+					for (var i = 0; i < LAYERS; i++) {
+						var t = i / (LAYERS - 1);
+						var yOff = (t - 0.5) * gap * LAYERS;
+						var alpha = 0.25 + t * 0.6;
+						drawPlane(yOff, alpha, i === LAYERS - 1);
+					}
+					rotY += 0.007;
+					requestAnimationFrame(frame);
+				}
+				frame();
+			})();
+
+			/* Vision — Dot cylinder with S-curve highlight */
+			(function() {
+				var r = s2Init('.s2-dotcyl-canvas'); if (!r) return;
+				var ctx = r.ctx, W = r.W, H = r.H;
+				var rotY = 0, COLS = 28, ROWS = 18;
+				var Rx = W * 0.21, Ry = H * 0.30;
+				var focal = W * 3.5, t = 0;
+
+				function frame() {
+					ctx.clearRect(0, 0, W, H);
+					var cY = Math.cos(rotY), sY = Math.sin(rotY);
+
+					for (var row = 0; row < ROWS; row++) {
+						for (var col = 0; col < COLS; col++) {
+							var phi = (col / COLS) * Math.PI * 2;
+							var yFrac = row / (ROWS - 1); // 0→1
+							var x0 = Rx * Math.cos(phi);
+							var z0 = Rx * Math.sin(phi);
+							var y0 = (yFrac - 0.5) * Ry * 2;
+
+							var x1 = x0 * cY + z0 * sY;
+							var z1 = -x0 * sY + z0 * cY;
+							var sc = focal / (focal + z1 + W * 0.3);
+							var sx = W / 2 + x1 * sc;
+							var sy = H / 2 + y0 * sc;
+
+							var depth = (z1 / Rx + 1) / 2;
+
+							// S-curve highlight: sin wave on phi offset by time
+							var wave = Math.sin(phi * 1.5 - t) * 0.5 + Math.sin(phi * 0.5 + t * 0.7) * 0.3;
+							var highlight = Math.abs(wave - (yFrac * 2 - 1)) < 0.22;
+
+							var al, sz;
+							if (highlight) {
+								al = 0.9; sz = 2.2;
+								ctx.beginPath(); ctx.arc(sx, sy, sz, 0, Math.PI * 2);
+								ctx.fillStyle = 'rgba(255,255,255,' + al + ')'; ctx.fill();
+							} else {
+								al = 0.04 + depth * 0.18; sz = 0.7;
+								ctx.beginPath(); ctx.arc(sx, sy, sz, 0, Math.PI * 2);
+								ctx.fillStyle = 'rgba(255,255,255,' + al.toFixed(2) + ')'; ctx.fill();
+							}
+						}
+					}
+					rotY += 0.006; t += 0.025;
+					requestAnimationFrame(frame);
+				}
+				frame();
+			})();
+
+			/* Strategy — Wireframe rotating box */
+			(function() {
+				var r = s2Init('.s2-box-canvas'); if (!r) return;
+				var ctx = r.ctx, W = r.W, H = r.H;
+				var rotY = 0.3, rotX = 0.18;
+				var hw = W * 0.18, hh = H * 0.22, hd = W * 0.18; // half extents
+				var focal = W * 3.5;
+				// shelf dividers at y fractions
+				var shelves = [0, 0.33, 0.67, 1];
+
+				function project(x, y, z) {
+					var cY = Math.cos(rotY), sY = Math.sin(rotY);
+					var x1 = x * cY + z * sY;
+					var z1 = -x * sY + z * cY;
+					var cX = Math.cos(rotX), sX = Math.sin(rotX);
+					var y1 = y * cX - z1 * sX;
+					var z2 = y * sX + z1 * cX;
+					var sc = focal / (focal + z2 + W * 0.2);
+					var depth = (z2 / (hd * 2) + 1) / 2;
+					return [W / 2 + x1 * sc, H / 2 + y1 * sc, depth];
+				}
+
+				function line(ax, ay, az, bx, by, bz) {
+					var pa = project(ax, ay, az), pb = project(bx, by, bz);
+					var al = 0.25 + ((pa[2] + pb[2]) / 2) * 0.65;
+					ctx.beginPath();
+					ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]);
+					ctx.strokeStyle = 'rgba(255,255,255,' + al.toFixed(2) + ')';
+					ctx.stroke();
+				}
+
+				function frame() {
+					ctx.clearRect(0, 0, W, H);
+					ctx.lineWidth = 0.9;
+					// vertical edges
+					[[-1,-1],[-1,1],[1,-1],[1,1]].forEach(function(e) {
+						line(e[0]*hw, -hh, e[1]*hd, e[0]*hw, hh, e[1]*hd);
+					});
+					// horizontal shelves
+					shelves.forEach(function(s) {
+						var y = -hh + s * hh * 2;
+						line(-hw, y, -hd,  hw, y, -hd);
+						line( hw, y, -hd,  hw, y,  hd);
+						line( hw, y,  hd, -hw, y,  hd);
+						line(-hw, y,  hd, -hw, y, -hd);
+					});
+					rotY += 0.007;
+					requestAnimationFrame(frame);
+				}
+				frame();
+			})();
+
+			/* Innovation — Overlapping circles with orbiting dots */
+			(function() {
+				var r = s2Init('.s2-circles-canvas'); if (!r) return;
+				var ctx = r.ctx, W = r.W, H = r.H;
+				var t = 0;
+				var N = 4;
+				var R = W * 0.15;
+				var spacing = R * 0.85;
+				var totalW = spacing * (N - 1);
+				var startX = W / 2 - totalW / 2;
+				var cy = H / 2;
+
+				// circle centers
+				var centers = [];
+				for (var i = 0; i < N; i++) centers.push([startX + i * spacing, cy]);
+
+				// key intersection points (approx)
+				function getIntersections() {
+					var pts = [];
+					// horizontal line endpoints
+					pts.push([centers[0][0] - R, cy]);
+					pts.push([centers[N-1][0] + R, cy]);
+					// adjacent circle intersections
+					for (var i = 0; i < N - 1; i++) {
+						var mx = (centers[i][0] + centers[i+1][0]) / 2;
+						var d = centers[i+1][0] - centers[i][0];
+						var h = Math.sqrt(Math.max(0, R*R - (d/2)*(d/2)));
+						pts.push([mx, cy - h]);
+						pts.push([mx, cy + h]);
+					}
+					// center of each circle
+					for (var j = 0; j < N; j++) pts.push([centers[j][0], cy]);
+					return pts;
+				}
+				var intersections = getIntersections();
+
+				function frame() {
+					ctx.clearRect(0, 0, W, H);
+					// horizontal line
+					ctx.beginPath();
+					ctx.moveTo(centers[0][0] - R, cy);
+					ctx.lineTo(centers[N-1][0] + R, cy);
+					ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+					ctx.lineWidth = 0.7;
+					ctx.stroke();
+
+					// circles
+					ctx.lineWidth = 0.7;
+					centers.forEach(function(c) {
+						ctx.beginPath();
+						ctx.arc(c[0], c[1], R, 0, Math.PI * 2);
+						ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+						ctx.stroke();
+					});
+
+					// static dots at intersections
+					intersections.forEach(function(p) {
+						ctx.beginPath();
+						ctx.arc(p[0], p[1], 3, 0, Math.PI * 2);
+						ctx.fillStyle = 'rgba(255,255,255,0.9)';
+						ctx.fill();
+					});
+
+					// orbiting dot around each circle
+					centers.forEach(function(c, i) {
+						var angle = t * (0.7 + i * 0.15) + i * Math.PI * 0.5;
+						var dx = c[0] + Math.cos(angle) * R;
+						var dy = c[1] + Math.sin(angle) * R;
+						ctx.beginPath();
+						ctx.arc(dx, dy, 2.5, 0, Math.PI * 2);
+						ctx.fillStyle = 'rgba(255,255,255,0.75)';
+						ctx.fill();
+					});
+
+					t += 0.02;
+					requestAnimationFrame(frame);
+				}
+				frame();
+			})();
+
+			/* step-swiper */
+				const stepSwiper = new Swiper('.step-swiper', {
+					slidesPerView: 'auto',
+					spaceBetween: 20,
+					centeredSlides: false,
+					loop: false,
+					observer: true,
+					observeParents: true,
+				});
+
+				/* =========================
+				첫 번째 탭은 로드시 바로 실행
+				========================= */
+				const $firstActive = ours02.find('.tab-content.active .rolling-wrap');
+				if ($firstActive.length) {
+					initRolling($firstActive, oursInner);
+					$firstActive[0]._rolling.pause(0).play(); // ⭐ 처음부터
+				}
+
+				/* =========================
+				탭 클릭 시 처리
+				========================= */
+				tabBtn.on('click', function () {
+
+					// isTab()이 active 처리한 "이후"
+					const $active = ours02.find('.tab-content.active');
+					if (!$active.length) return;
+
+					const $rollingArea = $active.find('.rolling-wrap');
+					const $gutter = $active.find('.rolling-area');
+
+					/* 1️⃣ 모든 롤링 정지 */
+					ours02.find('.rolling-wrap').each(function () {
+						this._rolling && this._rolling.pause();
+					});
+
+					/* 2️⃣ 등장 모션 (클릭된 탭만) */
+					gsap.set($active, { autoAlpha: 0 });
+					gsap.set($gutter, { yPercent: 105 });
+
+					gsap.to($active, {
+						autoAlpha: 1,
+						duration: 1.25,
+						ease: 'power2.inOut'
+					});
+
+					gsap.to($gutter, {
+						yPercent: 0,
+						duration: 1.25,
+						ease: 'power2.inOut'
+					});
+
+					/* 3️⃣ 롤링 초기화 + 재생 */
+					if ($rollingArea.length) {
+						initRolling($rollingArea, oursInner);
+
+						const tl = $rollingArea[0]._rolling;
+						if (tl) {
+							tl.pause(0).play();   // ⭐⭐⭐ 핵심
+						}
+					}
+
+				});
+
+				const circle = document.querySelector('#circle');
+				let mouseX = 0,
+					mouseY = 0,
+					startX = 0,
+					startY = 0;
+
+				const tabContActive = document.querySelector('.section.ours .tabs-body');
+				tabContActive.addEventListener("mousemove", function(e){
+					const rect = this.getBoundingClientRect();
+
+					mouseX = e.clientX - rect.left;
+					mouseY = e.clientY - rect.top;
+				});
+
+				function frame(){
+					requestAnimationFrame(frame);
+					startX = isLerp(startX, mouseX, 0.05);
+					startY = isLerp(startY, mouseY, 0.05);
+					
+					circle.style.transform = `translate(${startX}px, ${startY}px)`;
+				}
+				requestAnimationFrame(frame);
+
+				function isLerp(start, end, t){
+					return start + (end - start) * t;
+					// 시작 값 + (목표값 - 시작값) * 보간정도(0에 가까울수록 느림, 1이면 즉시 도착)
+					// end - t: 도달해야 할 거리
+					// * t: 얼마나 움직일지
+				};
+
+
+				/* () => {Section Future Scripts} 섹션 미래 - Future Scripts */
+				const futures = gsap.utils.toArray('.section.future:not(.future-04)');
+				futures.forEach( (item, idx) => {
+					ScrollTrigger.create({
+						trigger: item,
+						start: "top top",
+						pin: true,
+						pinSpacing: false,
+						scrub: 1,
+						//markers: true,
+					});
+
+					const futureImg = item.querySelector('.img-wrap img');
+					if(futureImg){
+						gsap.set(futureImg, { scale: 1 })
+						
+						gsap.to	(futureImg, {
+							scrollTrigger:{
+								trigger: item,
+								start: 'top top',
+								scrub: true,
+								//markers: true,
+							},
+							scale: 0.7,
+							opacity: 0.6,
+							duration: 1.25
+						});
+					}
+				});
+
+
+				/* () => {Section Smarter Scripts} 섹션 스마트 - Smarter Scripts */
+				const smarter = gsap.utils.toArray('.section.smarter');
+				let smartScrub = byDevice({
+					mobile:  1.2,
+					tablet:  0.6,
+					desktop: 0.6,
+				});
+
+				smarter.forEach( (item, idx) => {
+					const wrap = item.querySelector('.sect-wrap');
+					const head = item.querySelector('.sect-header');
+					const cont = item.querySelector('.sect-content');
+
+					/* [GSAP - Motions] Header 모션 */
+					const headTitWrap 	= head.querySelector('.title-wrap');
+					const headTit 		= head.querySelectorAll('.title .split span');
+					gsap.set(headTit, { yPercent: 105, autoAlpha: 0 });
+					gsap.to	(headTit, {	
+						scrollTrigger:{
+							trigger: item,
+							start: 'top 25%',
+							//markers: true,
+							toggleActions: "play none none reverse",
+						},
+						yPercent: 0,
+						autoAlpha: 1,
+						duration: 1.25,
+						ease: 'power4.out'
+					});
+
+					gsap.to	(headTitWrap, {	
+						scrollTrigger:{
+							trigger: item,
+							start: 'top top',
+							end: '15% top',
+							scrub: () => smartScrub,
+							toggleActions: "play none none reverse",
+							invalidateOnRefresh: true,
+							//markers: true,
+						},
+						yPercent: -50,
+						ease: "none",
+					});
+
+					/* [GSAP - Motions] Content 모션 */
+					const contPin 	  = cont.querySelector('.pin-wrap');
+					const contIMG 	  = cont.querySelector('.img-wrap');
+					const contIMG_img = cont.querySelector('.img-wrap img');
+					const contIMG_dim = cont.querySelector('.img-wrap .bg-dim');
+
+					let smartView = byDevice({
+						mobile:  "77%",
+						tablet:  "77%",
+						desktop: "66%",
+					});
+					gsap.set(contIMG, { width: () => smartView, height:() => smartView, borderRadius: 24 });
+					gsap.set(contIMG_img, { scale: 2 });
+
+					const imgTl = gsap.timeline({
+						scrollTrigger:{
+							trigger: head,
+							start: 'top+=25% top',
+							end: 'bottom top',
+							scrub: () => smartScrub,
+							invalidateOnRefresh: true,
+							//markers: true,
+						},
+					});
+
+					imgTl.to(contIMG, { // IMG 
+						width: "100%",
+						height: "100%",
+						borderRadius: 0,
+						ease: 'none',
+					}).to(contIMG_img, { // IMG 
+						scale: 1,
+						ease: 'none',
+					}, "<");
+
+					ScrollTrigger.create({ // IMG PIN
+						trigger: cont,
+						start: "top top",
+						end: "bottom 95%",
+						pin: contPin,
+						pinSpacing: false,
+						scrub: () => smartScrub,
+						invalidateOnRefresh: true,					
+
+						anticipatePin: 0.2,
+						//markers: true,
+					});
+
+					gsap.to	(contIMG, { // IMG Transform Y
+						scrollTrigger:{
+							trigger: cont,
+							start: 'bottom 95%',
+							scrub: () => smartScrub,
+							//markers: true,
+						},
+						yPercent:50,
+						ease: 'none',
+					});
+					gsap.set(contIMG_dim, { backgroundColor: "rgba(0,0,0,0.0)" });
+					gsap.to	(contIMG_dim, { // IMG Dimd
+						scrollTrigger:{
+							trigger: cont,
+							start: 'top top',
+							end: `center top`,
+							scrub: 1,
+							//markers: true,
+						},
+						backgroundColor: "rgba(0,0,0,0.6)",
+						ease: 'none',
+					});
+				});
+
+				/* [Section Smarter - Smart-01] 첫번째 섹션 */
+				const smart01 		= document.querySelector('.section.smart-01');
+				const smart01_cont 	= smart01.querySelector('.sect-content');
+				const cont01_tit 	= smart01_cont.querySelector('.title-wrap');
+				const cont01_txt 	= smart01_cont.querySelector('.text-area');
+
+				const cont01_pin 	= gsap.utils.toArray('.section.smart-01 .pin-cont');
+				//console.log(cont01_pin);
+
+				gsap.set(cont01_tit,{ y: 0, autoAlpha: 0, });
+				gsap.set(cont01_txt,{ y: 30, autoAlpha: 0, });
+
+				gsap.set(cont01_pin[0],{ y: 0, autoAlpha: 0, });
+				gsap.set(cont01_pin[1],{ autoAlpha: 0, });
+				gsap.set(cont01_pin[2],{ y: 30, autoAlpha: 0, });
+				
+				const smart01_tl = gsap.timeline({
+					scrollTrigger: {
+						trigger: smart01_cont,
+						start: 'top top',
+						end: '+=600%',
+						scrub: 1,
+						overwrite: "auto",
+						//markers: true
+					}
+				});
+
+				const total = cont01_pin.length; // 3
+				const segment = 1 / total;
+
+				mm.add("(min-width: 768px)", () => {
+					// 1번 콘텐츠
+					smart01_tl.to(cont01_pin[0], {  
+						autoAlpha: 1, 
+						duration: 1 
+					}).to(cont01_pin[0], { 
+						y: -30, 
+						autoAlpha: 0, 
+						duration: 1
+					});
+
+					// 2번 콘텐츠
+					smart01_tl.to(cont01_pin[1], { 
+						autoAlpha: 1, 
+						duration: 1 
+					}).to(cont01_pin[1], { 
+						autoAlpha: 0, 
+						duration: 1
+					});
+
+					// 3번 콘텐츠 (유지)
+					smart01_tl.to(cont01_pin[2], { 
+						y:0, 
+						autoAlpha: 1, 
+						duration: 1
+					});
+				});
+
+				mm.add("(max-width: 767px)", () => {
+					// 1번 콘텐츠
+					smart01_tl.to(cont01_pin[0], {  
+						autoAlpha: 1, 
+						duration: 1 
+					}).to(cont01_pin[0], { 
+						y: -30, 
+						autoAlpha: 0, 
+						duration: 1
+					});
+
+					// 2번 콘텐츠
+					const cont01_2_dl = cont01_pin[1].querySelectorAll('dl');
+					gsap.set(cont01_pin[1], { autoAlpha: 0 });
+
+					gsap.set(cont01_2_dl, { autoAlpha: 0 });
+					gsap.set(cont01_2_dl[0], { autoAlpha: 1 });
+					// 2번 콘텐츠 등장
+					smart01_tl .to(cont01_pin[1], {
+						autoAlpha: 1,
+						duration: 1
+					}).to(cont01_2_dl[0], {
+						autoAlpha: 0,
+						duration: 0.6
+					}).to(cont01_2_dl[1], {
+						autoAlpha: 1,
+						duration: 0.6
+					}).to(cont01_pin[1], {
+						autoAlpha: 0,
+						duration: 1
+					});
+
+					// 3번 콘텐츠 (유지)
+					smart01_tl.to(cont01_pin[2], { 
+						y:0, 
+						autoAlpha: 1,
+						duration: 1
+					});
+				});
+
+
+				/* [Section Smarter - Smart-02] 두번째 섹션 */
+				const smart02 		= document.querySelector('.section.smart-02');
+				const smart02_cont	= smart02.querySelector('.sect-content');
+				const cont02_tit 	= smart02_cont.querySelector('.title-wrap');
+				const cont02_txt	= smart02_cont.querySelector('.text-area');
+				const cont02_txt02	= smart02_cont.querySelector('.text-box02');
+
+				gsap.set(cont02_tit,{ y: 0, autoAlpha: 0, });
+				gsap.set(cont02_txt,{ y: 30, autoAlpha: 0, });
+				gsap.to	(cont02_tit, { // 첫번째 Tit
+					scrollTrigger:{
+						trigger: smart02_cont,
+						start: 'top top',
+						overwrite: "auto",
+						toggleActions: "play none none reverse",
+						//markers: true,
+					},
+					y: 0,
+					autoAlpha: 1,
+					duration: 0.3,
+					ease: 'none',
+					onComplete: () => {
+						gsap.to(cont02_tit,{
+							scrollTrigger:{
+								trigger: smart02_cont,
+								start: 'top+=12% top',
+								end: 'top+=25% top',
+								overwrite: "auto",
+								scrub: 1,
+								invalidateOnRefresh: true,
+								//markers: true,
+							},
+							y: -30,
+							autoAlpha: 0,
+							duration: 0.3,
+							ease: 'none',
+						});
+					}
+				});
+
+				gsap.to(cont02_txt,{
+					scrollTrigger:{
+						trigger: smart02_cont,
+						start: 'top+=30% top',
+						end: 'top+=40% top',
+						overwrite: "auto",
+						scrub: 1,
+						invalidateOnRefresh: true,
+						//markers: true,
+					},
+					y: 0,
+					autoAlpha: 1,
+					duration: 0.3,
+					ease: 'none',
+				});
+
+				const txtTl = gsap.timeline({
+					scrollTrigger:{
+						trigger: smart02_cont,
+						start: 'top+=43% top',
+						end: 'top+=90% center',
+						scrub: 1,
+						invalidateOnRefresh: true,
+						//markers: true,
+					},
+				});
+				const cont02_txt02_01	= smart02_cont.querySelector('.text-box02 .txt-01');
+				const cont02_txt02_02	= smart02_cont.querySelector('.text-box02 .txt-02');
+				const cont02_txt02_03	= smart02_cont.querySelector('.text-box02 .txt-03');
+				txtTl.set([cont02_txt02_02, cont02_txt02_03], { autoAlpha:0, })
+				txtTl.to(cont02_txt02_01, { 
+					autoAlpha: 0, 
+					y: -30,
+					ease: "none"
+				}, 0).fromTo(cont02_txt02_02, { 
+					autoAlpha: 0,
+					y: 30
+				},{ 
+					autoAlpha: 1, 
+					ease: "none",
+					y: 0
+				}, ">").to(cont02_txt02_02, { 
+					autoAlpha: 0,
+					ease: "none",
+					y:-30
+				}, '>').fromTo(cont02_txt02_03, { 
+					autoAlpha: 0,
+					y:30
+				}, { 
+					autoAlpha: 1,
+					ease: "none",
+					y: 0,
+				}, ">");
+
+
+
+				/* {GSAP Refresh} 모션 위치 감지,초기화 */
+				ScrollTrigger.refresh(true);
+			});
+		});
+
+		/* Comment () => [Resize] GSAP, Window 반응형 대응 */
+		let resizeTimer;
+		$(window).on('resize', function(){
+
+			clearTimeout(resizeTimer);
+			resizeTimer = setTimeout(() => {
+
+				/* {GSAP Device Check} 디바이스 체크 */
+
+
+
+				/* {GSAP Refresh} 모션 위치 감지,초기화 */
+				requestAnimationFrame(() => {
+					window.lenis.resize();
+					ScrollTrigger.refresh(true);
+				});
+				
+			}, 120);
+
+		});
+	</script>
+
+<script>
+(function() {
+	const sw = document.getElementById('langSwitch');
+	const btn = document.getElementById('langBtn');
+	const opts = document.querySelectorAll('.lang-option');
+	const curr = btn && btn.querySelector('.lang-current');
+
+	if (!btn) return;
+
+	btn.addEventListener('click', function(e) {
+		e.stopPropagation();
+		const open = sw.classList.toggle('open');
+		btn.setAttribute('aria-expanded', open);
+	});
+
+	opts.forEach(function(opt) {
+		opt.addEventListener('click', function() {
+			opts.forEach(function(o) { o.classList.remove('active'); });
+			opt.classList.add('active');
+			curr.textContent = opt.textContent.trim();
+			sw.classList.remove('open');
+			btn.setAttribute('aria-expanded', 'false');
+		});
+	});
+
+	document.addEventListener('click', function() {
+		sw.classList.remove('open');
+		btn.setAttribute('aria-expanded', 'false');
+	});
+})();
+</script>
+
+<script>
+(function() {
+  var btn = document.getElementById('floatTop');
+  var progress = btn.querySelector('.progress');
+  var circumference = 2 * Math.PI * 24; // 150.796
+
+  function onScroll() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    var ratio = docHeight > 0 ? scrollTop / docHeight : 0;
+    progress.style.strokeDashoffset = circumference * (1 - ratio);
+    if (scrollTop > 200) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  btn.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+</body>
+</html>

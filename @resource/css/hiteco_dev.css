@@ -1,0 +1,35 @@
+@charset "utf-8";
+/* ========================================
+= [DEV CSS STYLE] 개발 이후 스타일
+= Description: Modified After Development
+======================================== */
+
+/* [DEV - Main] 수정 - Main */
+
+/* 메인 상단 투명 헤더일 때 inquiry 버튼 → 흰 아웃라인으로 전환 */
+#container:has(.main) #header:not(.header-main):not(.nav-open) .header-right .btn.inquiry {
+	background-color: transparent;
+	border: 1px solid rgba(255,255,255,0.7);
+	color: var(--white);
+}
+#container:has(.main) #header:not(.header-main):not(.nav-open) .header-right .btn.inquiry .ico {
+	background-color: var(--white);
+}
+
+
+/* [DEV - Sub] 수정 - Sub */
+
+
+/* // () => [DEV CSS STYLE END] 개발 이후 스타일 종료 */
+
+
+
+
+
+
+
+
+
+
+
+
